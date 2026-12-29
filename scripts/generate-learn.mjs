@@ -1,0 +1,319 @@
+// Generates the static /learn/ pages (library, lessons, calculator) from
+// learn/lessons.mjs + learn/content/<slug>.html. Runs before every
+// `vite build` / `vite` (see package.json). Output files are generated —
+// edit lessons.mjs / content/*.html / this template, not the output.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { dirname, join } from 'path';
+import { fileURLToPath } from 'url';
+import { SITE, CATEGORIES, LESSONS, CALCULATOR } from '../learn/lessons.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const LEARN = join(ROOT, 'learn');
+const APP_LINK = '/goals.html?mode=investment';
+
+const esc = s => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const bySlug = Object.fromEntries(LESSONS.map(l => [l.slug, l]));
+const catById = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+function readContent(slug) {
+  const file = join(LEARN, 'content', `${slug}.html`);
+  if (!existsSync(file)) return null;
+  const raw = readFileSync(file, 'utf8');
+  const m = raw.match(/<!--\s*description:\s*([\s\S]*?)\s*-->/);
+  const body = raw.replace(/<!--\s*description:[\s\S]*?-->\s*/, '').trim();
+  const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  return { description: m ? m[1].trim() : '', body, minutes: Math.max(2, Math.round(words / 220)) };
+}
+
+// Only lessons whose content exists get published (and linked to).
+const published = LESSONS
+  .map(l => ({ ...l, content: readContent(l.slug) }))
+  .filter(l => l.content);
+const isPublished = slug => published.some(l => l.slug === slug);
+
+function head({ title, description, path, jsonLd }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <link rel="canonical" href="${SITE}${path}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BudgetCore" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${SITE}${path}" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/jpeg" sizes="64x64" href="/favicon.jpg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/learn/learn.css" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+</head>
+<body class="learn">
+  <header class="learn-header">
+    <div class="learn-wrap learn-header-row">
+      <a class="learn-brand" href="/learn/"><img src="/budgetly.png" alt="" width="28" height="28" /><span>BudgetCore <em>Learn</em></span></a>
+      <a class="learn-header-cta" href="${APP_LINK}">Open BudgetCore</a>
+    </div>
+  </header>`;
+}
+
+function breadcrumbs(items) {
+  return `<nav class="learn-crumbs" aria-label="Breadcrumb"><ol>${items.map((it, i) =>
+    i === items.length - 1
+      ? `<li aria-current="page">${esc(it.name)}</li>`
+      : `<li><a href="${it.path}">${esc(it.name)}</a></li>`).join('')}</ol></nav>`;
+}
+
+function breadcrumbLd(items) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem', position: i + 1, name: it.name, item: `${SITE}${it.path}`,
+    })),
+  };
+}
+
+const footer = `
+  <footer class="learn-footer">
+    <div class="learn-wrap">
+      <p class="learn-disclaimer">BudgetCore Learn is for general education only and isn't financial, investment, or tax advice. Investing involves risk, including possible loss of principal. Consider your own situation or talk to a licensed professional before making decisions.</p>
+      <p class="learn-footer-links"><a href="/learn/">All lessons</a> · <a href="/learn/${CALCULATOR.slug}/">Compound interest calculator</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+
+function lessonCard(l) {
+  return `<a class="learn-card" href="/learn/${l.slug}/">
+        <span class="learn-card-cat">${esc(catById[l.category].title)}</span>
+        <span class="learn-card-title">${esc(l.title)}</span>
+        <span class="learn-card-text">${esc(l.short)}</span>
+        <span class="learn-card-meta">${l.content.minutes} min read <span aria-hidden="true">›</span></span>
+      </a>`;
+}
+
+function calculatorCard() {
+  return `<a class="learn-card learn-card-calc" href="/learn/${CALCULATOR.slug}/">
+        <span class="learn-card-cat">Calculator</span>
+        <span class="learn-card-title">${esc(CALCULATOR.title)}</span>
+        <span class="learn-card-text">${esc(CALCULATOR.short)}</span>
+        <span class="learn-card-meta">Try it <span aria-hidden="true">›</span></span>
+      </a>`;
+}
+
+const appCta = (heading, text) => `
+      <aside class="learn-app-cta">
+        <h2>${esc(heading)}</h2>
+        <p>${esc(text)}</p>
+        <a class="learn-btn" href="${APP_LINK}">Track your investments in BudgetCore</a>
+      </aside>`;
+
+function writePage(relPath, html) {
+  const out = join(LEARN, relPath);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+}
+
+// ---------- lesson pages ----------
+published.forEach((l, i) => {
+  const cat = catById[l.category];
+  const path = `/learn/${l.slug}/`;
+  const crumbs = [
+    { name: 'Learn', path: '/learn/' },
+    { name: cat.title, path: `/learn/#${cat.id}` },
+    { name: l.title, path },
+  ];
+  const related = l.related.filter(isPublished).map(s => ({ ...bySlug[s], content: readContent(s) }));
+  const prev = published[i - 1];
+  const next = published[i + 1];
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: l.title,
+        description: l.content.description,
+        mainEntityOfPage: `${SITE}${path}`,
+        publisher: { '@type': 'Organization', name: 'BudgetCore', url: SITE },
+        articleSection: cat.title,
+      },
+      breadcrumbLd(crumbs),
+    ],
+  };
+
+  writePage(`${l.slug}/index.html`, `${head({ title: `${l.title} | BudgetCore Learn`, description: l.content.description, path, jsonLd })}
+  <main class="learn-wrap learn-main">
+    ${breadcrumbs(crumbs)}
+    <article class="learn-article">
+      <p class="learn-kicker">${esc(cat.title)} · ${l.content.minutes} min read</p>
+      <h1>${esc(l.title)}</h1>
+      ${l.content.body}
+    </article>
+${l.calculator ? `
+    <aside class="learn-calc-promo">
+      <div>
+        <p class="learn-kicker">Try the numbers</p>
+        <p class="learn-calc-promo-title">See how your money could grow with the <a href="/learn/${CALCULATOR.slug}/">compound interest calculator</a>.</p>
+      </div>
+    </aside>` : ''}
+    ${appCta('Put it into practice', 'BudgetCore tracks your investments, savings goals, and spending in one place, so you can see your progress as it compounds.')}
+${related.length ? `
+    <section class="learn-related" aria-labelledby="related-h">
+      <h2 id="related-h">Keep learning</h2>
+      <div class="learn-grid">
+      ${related.map(lessonCard).join('\n      ')}
+      </div>
+    </section>` : ''}
+
+    <nav class="learn-pager" aria-label="More lessons">
+      ${prev ? `<a class="learn-pager-prev" href="/learn/${prev.slug}/"><span>Previous lesson</span>${esc(prev.title)}</a>` : '<span></span>'}
+      ${next ? `<a class="learn-pager-next" href="/learn/${next.slug}/"><span>Next lesson</span>${esc(next.title)}</a>` : `<a class="learn-pager-next" href="/learn/"><span>Back to</span>All lessons</a>`}
+    </nav>
+  </main>
+${footer}`);
+});
+
+// ---------- calculator page ----------
+{
+  const path = `/learn/${CALCULATOR.slug}/`;
+  const crumbs = [
+    { name: 'Learn', path: '/learn/' },
+    { name: 'Calculators', path: '/learn/#calculators' },
+    { name: CALCULATOR.title, path },
+  ];
+  const related = CALCULATOR.related.filter(isPublished).map(s => published.find(p => p.slug === s));
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        name: `BudgetCore ${CALCULATOR.title}`,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'Any',
+        url: `${SITE}${path}`,
+        description: CALCULATOR.description,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      },
+      breadcrumbLd(crumbs),
+    ],
+  };
+  writePage(`${CALCULATOR.slug}/index.html`, `${head({ title: `${CALCULATOR.title} | BudgetCore Learn`, description: CALCULATOR.description, path, jsonLd })}
+  <main class="learn-wrap learn-main">
+    ${breadcrumbs(crumbs)}
+    <article class="learn-article">
+      <p class="learn-kicker">Calculator</p>
+      <h1>${esc(CALCULATOR.title)}</h1>
+      <p class="lede">Enter a starting amount, how much you'll add each month, an expected yearly return, and how long you'll invest. You'll see what you put in versus what growth added.</p>
+
+      <form class="calc" id="calc" novalidate>
+        <label>Starting amount ($)<input type="number" inputmode="decimal" id="calc-initial" min="0" step="100" value="1000" /></label>
+        <label>Monthly contribution ($)<input type="number" inputmode="decimal" id="calc-monthly" min="0" step="10" value="200" /></label>
+        <label>Expected yearly return (%)<input type="number" inputmode="decimal" id="calc-rate" min="0" max="30" step="0.5" value="7" /></label>
+        <label>Years<input type="number" inputmode="numeric" id="calc-years" min="1" max="60" step="1" value="20" /></label>
+        <label>Yearly fees (%)<input type="number" inputmode="decimal" id="calc-fee" min="0" max="5" step="0.05" value="0.1" /></label>
+      </form>
+
+      <div class="calc-results" aria-live="polite">
+        <div class="calc-stat calc-stat-main"><span>Ending balance</span><strong id="calc-total">–</strong></div>
+        <div class="calc-stat"><span>You contributed</span><strong id="calc-contrib">–</strong></div>
+        <div class="calc-stat"><span>Growth added</span><strong id="calc-growth">–</strong></div>
+        <div class="calc-stat"><span>Lost to fees</span><strong id="calc-fees">–</strong></div>
+      </div>
+      <div class="calc-bar" aria-hidden="true"><span id="calc-bar-contrib"></span></div>
+      <p class="calc-legend"><span class="dot dot-contrib"></span>Contributions <span class="dot dot-growth"></span>Growth</p>
+
+      <table class="calc-table">
+        <thead><tr><th>Year</th><th>Contributed</th><th>Balance</th></tr></thead>
+        <tbody id="calc-rows"></tbody>
+      </table>
+
+      <h2>How this calculator works</h2>
+      <p>It assumes your return is earned evenly and compounded monthly, contributions are added at the end of each month, and fees are taken out of the return each year. Real markets don't move in a straight line: some years are up a lot, some are down, so treat the result as an illustration rather than a promise.</p>
+      <p>To understand why the curve bends upward over time, read <a href="/learn/how-compounding-works/">how compounding works</a>. To see why the fee box matters, read <a href="/learn/expense-ratios/">how small fees add up</a>.</p>
+    </article>
+    ${appCta('Track the real thing', 'Add your investments in BudgetCore to watch your actual portfolio grow alongside your savings goals.')}
+${related.length ? `
+    <section class="learn-related" aria-labelledby="related-h">
+      <h2 id="related-h">Related lessons</h2>
+      <div class="learn-grid">
+      ${related.map(lessonCard).join('\n      ')}
+      </div>
+    </section>` : ''}
+  </main>
+  <script type="module" src="/learn/calculator.js"></script>
+${footer}`);
+}
+
+// ---------- library index ----------
+{
+  const path = '/learn/';
+  const description = 'Free, plain-English investing lessons from BudgetCore: compounding, index funds, diversification, fees, and more, plus a compound interest calculator.';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Learn to Invest',
+    description,
+    url: `${SITE}${path}`,
+    hasPart: published.map(l => ({ '@type': 'Article', headline: l.title, url: `${SITE}/learn/${l.slug}/` })),
+  };
+  const sections = CATEGORIES.map(c => {
+    const items = published.filter(l => l.category === c.id);
+    if (!items.length) return '';
+    return `
+    <section class="learn-section" id="${c.id}" aria-labelledby="h-${c.id}">
+      <h2 id="h-${c.id}">${esc(c.title)}</h2>
+      <p class="learn-section-blurb">${esc(c.blurb)}</p>
+      <div class="learn-grid">
+      ${items.map(lessonCard).join('\n      ')}
+      </div>
+    </section>`;
+  }).join('');
+
+  writePage('index.html', `${head({ title: 'Learn to Invest: Free Investing Lessons | BudgetCore', description, path, jsonLd })}
+  <main class="learn-wrap learn-main">
+    <section class="learn-hero">
+      <p class="learn-kicker">Learn to Invest</p>
+      <h1>Quick, simple lessons to build your confidence</h1>
+      <p class="lede">Short, plain-English guides to how investing works: no jargon, no hype. Start with the basics, or jump to whatever you're curious about.</p>
+    </section>
+${sections}
+    <section class="learn-section" id="calculators" aria-labelledby="h-calculators">
+      <h2 id="h-calculators">Calculators</h2>
+      <p class="learn-section-blurb">Run your own numbers.</p>
+      <div class="learn-grid">
+      ${calculatorCard()}
+      </div>
+    </section>
+    ${appCta('Ready to start?', 'BudgetCore keeps your investments, savings goals, and spending in one place.')}
+  </main>
+${footer}`);
+}
+
+// Lesson map for the app's carousel (investments.js): tip title → URL.
+writeFileSync(join(LEARN, 'tip-links.json'), JSON.stringify(
+  Object.fromEntries(published.map(l => [l.tip, `/learn/${l.slug}/`])), null, 2) + '\n');
+
+// Sitemap for the whole public site (the app pages need sign-in, so
+// they're not listed).
+const today = new Date().toISOString().slice(0, 10);
+const urls = [
+  ['/', '1.0'], ['/privacy.html', '0.3'], ['/support.html', '0.3'],
+  ['/learn/', '0.8'], [`/learn/${CALCULATOR.slug}/`, '0.7'],
+  ...published.map(l => [`/learn/${l.slug}/`, '0.7']),
+];
+writeFileSync(join(ROOT, 'public', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}
+</urlset>
+`);
+
+console.log(`learn: generated library + ${published.length} lesson(s) + calculator`);

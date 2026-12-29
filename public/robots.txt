@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://budgetcore.net/sitemap.xml
+Sitemap: https://www.budgetcore.net/sitemap.xml

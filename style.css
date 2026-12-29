@@ -7517,6 +7517,7 @@ input[type="date"].filter-date {
 }
 .learn-slide-body { flex: 1; min-width: 0; }
 .learn-slide-title { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 0.25rem; }
+.learn-slide-link { color: inherit; text-decoration: underline; text-decoration-color: var(--accent-light); text-underline-offset: 3px; }
 .learn-slide-text { font-size: 0.85rem; color: var(--text); line-height: 1.4; }
 .learn-slide-art { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; }
 .learn-slide-arrow {

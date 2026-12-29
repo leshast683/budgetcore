@@ -5,10 +5,11 @@
   "main": "app.js",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/generate-learn.mjs && vite",
     "server": "node server.js",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "node scripts/generate-learn.mjs && vite build",
+    "preview": "vite preview",
+    "learn": "node scripts/generate-learn.mjs"
   },
   "repository": {
     "type": "git",
