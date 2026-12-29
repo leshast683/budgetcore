@@ -55,3 +55,16 @@ export const CALCULATOR = {
   description: 'Free compound interest calculator: see how your savings and monthly contributions could grow over time, with a year-by-year breakdown.',
   related: ['how-compounding-works', 'expense-ratios', 'time-horizon'],
 };
+
+// "Start here" learning path: the recommended reading order. Also drives
+// the previous/next links on lesson pages.
+export const PATH = [
+  'investing-basics',
+  'emergency-fund-first',
+  'time-horizon',
+  'how-compounding-works',
+  'risk-and-diversification',
+  'index-funds-101',
+  'expense-ratios',
+  'dollar-cost-averaging',
+];

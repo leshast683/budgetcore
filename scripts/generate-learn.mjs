@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
-import { SITE, CATEGORIES, LESSONS, CALCULATOR } from '../learn/lessons.mjs';
+import { SITE, CATEGORIES, LESSONS, CALCULATOR, PATH } from '../learn/lessons.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LEARN = join(ROOT, 'learn');
@@ -22,15 +22,45 @@ function readContent(slug) {
   if (!existsSync(file)) return null;
   const raw = readFileSync(file, 'utf8');
   const m = raw.match(/<!--\s*description:\s*([\s\S]*?)\s*-->/);
-  const body = raw.replace(/<!--\s*description:[\s\S]*?-->\s*/, '').trim();
+  let body = raw.replace(/<!--\s*description:[\s\S]*?-->\s*/, '').trim();
   const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-  return { description: m ? m[1].trim() : '', body, minutes: Math.max(2, Math.round(words / 220)) };
+
+  // Give every <h2> an id and collect them for the "On this page" list.
+  const toc = [];
+  body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    const id = text.toLowerCase().replace(/&amp;/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    toc.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+
+  // FAQ entries (<details><summary>Q</summary>A</details>) → FAQPage data.
+  const faq = [...body.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+    .map(([, q, a]) => ({
+      q: q.replace(/<[^>]+>/g, '').trim(),
+      a: a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+    }));
+
+  // The "On this page" list goes right after the 30-second summary.
+  if (toc.length >= 3) {
+    const tocHtml = `<nav class="learn-toc" aria-label="On this page"><p class="learn-toc-label">On this page</p><ol>${
+      toc.map(t => `<li><a href="#${t.id}">${t.text}</a></li>`).join('')}</ol></nav>`;
+    const tldrEnd = body.match(/<div class="tldr">[\s\S]*?<\/ul>\s*<\/div>/);
+    body = tldrEnd
+      ? body.replace(tldrEnd[0], `${tldrEnd[0]}\n${tocHtml}`)
+      : `${tocHtml}\n${body}`;
+  }
+  return { description: m ? m[1].trim() : '', body, faq, minutes: Math.max(2, Math.round(words / 220)) };
 }
 
 // Only lessons whose content exists get published (and linked to).
+// Ordered by the "Start here" learning path; step = position in it.
+const pathIndex = slug => (PATH.indexOf(slug) + 1 || 999);
 const published = LESSONS
   .map(l => ({ ...l, content: readContent(l.slug) }))
-  .filter(l => l.content);
+  .filter(l => l.content)
+  .sort((a, b) => pathIndex(a.slug) - pathIndex(b.slug))
+  .map((l, i) => ({ ...l, step: i + 1 }));
 const isPublished = slug => published.some(l => l.slug === slug);
 
 function head({ title, description, path, jsonLd }) {
@@ -93,8 +123,8 @@ const footer = `
 `;
 
 function lessonCard(l) {
-  return `<a class="learn-card" href="/learn/${l.slug}/">
-        <span class="learn-card-cat">${esc(catById[l.category].title)}</span>
+  return `<a class="learn-card" href="/learn/${l.slug}/" data-slug="${l.slug}">
+        <span class="learn-card-cat">${esc(catById[l.category].title)}<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
         <span class="learn-card-title">${esc(l.title)}</span>
         <span class="learn-card-text">${esc(l.short)}</span>
         <span class="learn-card-meta">${l.content.minutes} min read <span aria-hidden="true">›</span></span>
@@ -147,16 +177,24 @@ published.forEach((l, i) => {
         articleSection: cat.title,
       },
       breadcrumbLd(crumbs),
+      ...(l.content.faq.length ? [{
+        '@type': 'FAQPage',
+        mainEntity: l.content.faq.map(f => ({
+          '@type': 'Question', name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }] : []),
     ],
   };
 
   writePage(`${l.slug}/index.html`, `${head({ title: `${l.title} | BudgetCore Learn`, description: l.content.description, path, jsonLd })}
   <main class="learn-wrap learn-main">
     ${breadcrumbs(crumbs)}
-    <article class="learn-article">
-      <p class="learn-kicker">${esc(cat.title)} · ${l.content.minutes} min read</p>
+    <article class="learn-article" data-slug="${l.slug}">
+      <p class="learn-kicker">Lesson ${l.step} of ${published.length} · ${esc(cat.title)} · ${l.content.minutes} min read</p>
       <h1>${esc(l.title)}</h1>
       ${l.content.body}
+      <p class="learn-done-row"><button type="button" class="learn-done-btn" id="learn-done-btn" hidden>Mark lesson as read</button></p>
     </article>
 ${l.calculator ? `
     <aside class="learn-calc-promo">
@@ -176,9 +214,10 @@ ${related.length ? `
 
     <nav class="learn-pager" aria-label="More lessons">
       ${prev ? `<a class="learn-pager-prev" href="/learn/${prev.slug}/"><span>Previous lesson</span>${esc(prev.title)}</a>` : '<span></span>'}
-      ${next ? `<a class="learn-pager-next" href="/learn/${next.slug}/"><span>Next lesson</span>${esc(next.title)}</a>` : `<a class="learn-pager-next" href="/learn/"><span>Back to</span>All lessons</a>`}
+      ${next ? `<a class="learn-pager-next" href="/learn/${next.slug}/"><span>Next lesson · ${next.step} of ${published.length}</span>${esc(next.title)}</a>` : `<a class="learn-pager-next" href="/learn/"><span>You finished the path</span>Back to all lessons</a>`}
     </nav>
   </main>
+  <script type="module" src="/learn/lesson.js"></script>
 ${footer}`);
 });
 
@@ -283,8 +322,23 @@ ${footer}`);
     <section class="learn-hero">
       <p class="learn-kicker">Learn to Invest</p>
       <h1>Quick, simple lessons to build your confidence</h1>
-      <p class="lede">Short, plain-English guides to how investing works: no jargon, no hype. Start with the basics, or jump to whatever you're curious about.</p>
+      <p class="lede">Short, plain-English guides to how investing works: no jargon, no hype. Each lesson has a 30-second summary, a worked example, common mistakes, and a checklist you can act on this week.</p>
     </section>
+
+    <section class="learn-path" id="start-here" aria-labelledby="h-path">
+      <div class="learn-path-head">
+        <div>
+          <h2 id="h-path">Start here</h2>
+          <p class="learn-section-blurb">New to investing? Read these in order. Each builds on the last.</p>
+        </div>
+        <p class="learn-progress" id="learn-progress" hidden><span id="learn-progress-text"></span><span class="learn-progress-bar"><span id="learn-progress-fill"></span></span></p>
+      </div>
+      <ol class="learn-path-list">
+      ${published.map(l => `<li data-slug="${l.slug}"><a href="/learn/${l.slug}/"><span class="learn-path-num">${l.step}</span><span class="learn-path-text"><strong>${esc(l.title)}</strong><span>${esc(l.short)}</span></span><span class="learn-path-meta">${l.content.minutes} min</span></a></li>`).join('\n      ')}
+      </ol>
+    </section>
+
+    <h2 class="learn-browse-h">Browse by topic</h2>
 ${sections}
     <section class="learn-section" id="calculators" aria-labelledby="h-calculators">
       <h2 id="h-calculators">Calculators</h2>
@@ -295,6 +349,7 @@ ${sections}
     </section>
     ${appCta('Ready to start?', 'BudgetCore keeps your investments, savings goals, and spending in one place.')}
   </main>
+  <script type="module" src="/learn/library.js"></script>
 ${footer}`);
 }
 
