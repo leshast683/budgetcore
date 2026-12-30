@@ -169,12 +169,55 @@ h1 { font-size: clamp(28px, 6vw, 40px); font-weight: 800; margin: 0 0 16px; }
 
 /* ---------- lesson structure ---------- */
 .tldr {
-  background: var(--accent-soft); border: 1px solid var(--accent-light); border-radius: 14px;
-  padding: 14px 18px 6px; margin: 20px 0;
+  position: relative; overflow: hidden; margin: 24px 0; padding: 20px; border-radius: var(--radius);
+  color: #fff; background: radial-gradient(120% 140% at 100% 0%, #8a6234 0%, #5b3c1c 45%, #2f1f0f 100%);
+  box-shadow: 0 14px 34px rgba(60, 38, 14, .22);
 }
-.tldr-label { margin: 0 0 4px !important; font-size: 12px !important; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.tldr ul { margin: 0 0 8px; padding-left: 20px; }
-.tldr li { font-weight: 600; color: var(--heading); }
+.tldr::after { /* soft gold glow */
+  content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 189, 110, .35), transparent 70%); pointer-events: none;
+}
+.tldr-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.tldr-watch { flex: none; width: 34px; height: 34px; }
+.tldr-watch svg { width: 100%; height: 100%; fill: none; stroke-linecap: round; }
+.tldr-watch path { stroke: #f3d9a4; stroke-width: 2.4; stroke-linejoin: round; }
+.tldr-watch-track { stroke: rgba(255, 255, 255, .18); stroke-width: 3; }
+.tldr-watch-sweep {
+  stroke: #e8bd6e; stroke-width: 3; transform: rotate(-90deg); transform-origin: 18px 20px;
+  stroke-dasharray: 81.7; stroke-dashoffset: 81.7; animation: tldr-sweep 1.6s cubic-bezier(.5, 0, .2, 1) .3s forwards;
+}
+@keyframes tldr-sweep { to { stroke-dashoffset: 0; } }
+.tldr-label { margin: 0 !important; font-size: 13px !important; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #f3d9a4; }
+.tldr-count { margin-left: auto; font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .1); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.tldr ul { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0 !important; display: grid; grid-template-columns: 1fr; gap: 10px; counter-reset: tk; }
+.tldr li {
+  counter-increment: tk; margin: 0; padding: 14px 14px 16px; border-radius: 14px;
+  font-size: 15px; font-weight: 600; line-height: 1.5; color: rgba(255, 255, 255, .94);
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  animation: tldr-in .55s cubic-bezier(.2, .7, .2, 1) both;
+  transition: background-color .25s ease, transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+.tldr li:nth-child(2) { animation-delay: .12s; }
+.tldr li:nth-child(3) { animation-delay: .24s; }
+.tldr li:nth-child(4) { animation-delay: .36s; }
+.tldr li:hover { background: rgba(255, 255, 255, .13); transform: translateY(-2px); }
+.tldr li::before {
+  content: counter(tk, decimal-leading-zero); display: block; margin-bottom: 6px;
+  font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: -.02em;
+  background: linear-gradient(135deg, #f6dca6, #d9a24f); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tldr li a { color: #f3d9a4; }
+@media (min-width: 640px) { .tldr ul { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 639px) {
+  .tldr li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 14px; }
+  .tldr li::before { margin: 2px 0 0; font-size: 20px; }
+}
+@keyframes tldr-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tldr li { animation: none; transition: none; }
+  .tldr-watch-sweep { animation: none; stroke-dashoffset: 0; }
+}
 
 .learn-toc { border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; margin: 0 0 8px; }
 .learn-toc-label { margin: 0 0 4px !important; font-size: 13px !important; font-weight: 700; color: var(--muted); }

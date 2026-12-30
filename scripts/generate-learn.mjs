@@ -29,6 +29,12 @@ function readContent(slug, icons = {}) {
   let body = raw.replace(/<!--\s*description:[\s\S]*?-->\s*/, '').trim();
   const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
+  // "In 30 seconds" header: stopwatch icon + takeaway count.
+  body = body.replace(/<p class="tldr-label">In 30 seconds<\/p>/, () => {
+    const n = (body.match(/<div class="tldr">[\s\S]*?<\/div>/)?.[0].match(/<li>/g) || []).length;
+    return `<div class="tldr-head"><span class="tldr-watch" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="tldr-watch-track" cx="18" cy="20" r="13"/><circle class="tldr-watch-sweep" cx="18" cy="20" r="13"/><path d="M15 3.5h6M18 3.5v3.5M18 20l4.5-5" /></svg></span><p class="tldr-label">In 30 seconds</p>${n ? `<span class="tldr-count">${n} key takeaways</span>` : ''}</div>`;
+  });
+
   // Give every <h2> an id and collect them for the "On this page" list.
   const toc = [];
   body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
