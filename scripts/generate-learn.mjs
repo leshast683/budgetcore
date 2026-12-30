@@ -17,7 +17,11 @@ const esc = s => String(s)
 const bySlug = Object.fromEntries(LESSONS.map(l => [l.slug, l]));
 const catById = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
-function readContent(slug) {
+// Illustrations shown beside specific section headings: on every lesson,
+// plus any a lesson adds with `icons` in lessons.mjs.
+const SHARED_ICONS = { 'common-mistakes': '/learn-banners/common-mistakes.png' };
+
+function readContent(slug, icons = {}) {
   const file = join(LEARN, 'content', `${slug}.html`);
   if (!existsSync(file)) return null;
   const raw = readFileSync(file, 'utf8');
@@ -31,8 +35,9 @@ function readContent(slug) {
     const text = inner.replace(/<[^>]+>/g, '').trim();
     const id = text.toLowerCase().replace(/&amp;/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     toc.push({ id, text });
-    if (id === 'common-mistakes') {
-      return `<h2 id="${id}" class="learn-h-icon"><img src="/learn-banners/common-mistakes.png" alt="" width="64" height="64" loading="lazy" />${inner}</h2>`;
+    const icon = icons[id] || SHARED_ICONS[id];
+    if (icon) {
+      return `<h2 id="${id}" class="learn-h-icon"><img src="${icon}" alt="" width="64" height="64" loading="lazy" />${inner}</h2>`;
     }
     return `<h2 id="${id}">${inner}</h2>`;
   });
@@ -60,7 +65,7 @@ function readContent(slug) {
 // Ordered by the "Start here" learning path; step = position in it.
 const pathIndex = slug => (PATH.indexOf(slug) + 1 || 999);
 const published = LESSONS
-  .map(l => ({ ...l, content: readContent(l.slug) }))
+  .map(l => ({ ...l, content: readContent(l.slug, l.icons) }))
   .filter(l => l.content)
   .sort((a, b) => pathIndex(a.slug) - pathIndex(b.slug))
   .map((l, i) => ({ ...l, step: i + 1 }));
