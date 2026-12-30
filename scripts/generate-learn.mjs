@@ -57,8 +57,8 @@ function readContent(slug, icons = {}) {
 
   // The "On this page" list goes right after the 30-second summary.
   if (toc.length >= 3) {
-    const tocHtml = `<nav class="learn-toc" aria-label="On this page"><p class="learn-toc-label">On this page</p><ol>${
-      toc.map(t => `<li><a href="#${t.id}">${t.text}</a></li>`).join('')}</ol></nav>`;
+    const tocHtml = `<nav class="learn-toc" aria-label="On this page"><div class="learn-toc-head"><span class="learn-toc-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5h9M7 10h9M7 15h9"/><circle cx="3.5" cy="5" r="1.2"/><circle cx="3.5" cy="10" r="1.2"/><circle cx="3.5" cy="15" r="1.2"/></svg></span><p class="learn-toc-label">On this page</p><span class="learn-toc-count">${toc.length} sections</span></div><ol>${
+      toc.map((t, i) => `<li style="--i:${i}"><a href="#${t.id}"><span class="learn-toc-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="learn-toc-text">${t.text}</span><span class="learn-toc-arrow" aria-hidden="true">→</span></a></li>`).join('')}</ol></nav>`;
     const tldrEnd = body.match(/<div class="tldr">[\s\S]*?<\/ul>\s*<\/div>/);
     body = tldrEnd
       ? body.replace(tldrEnd[0], `${tldrEnd[0]}\n${tocHtml}`)

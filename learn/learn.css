@@ -219,11 +219,52 @@ h1 { font-size: clamp(28px, 6vw, 40px); font-weight: 800; margin: 0 0 16px; }
   .tldr-watch-sweep { animation: none; stroke-dashoffset: 0; }
 }
 
-.learn-toc { border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; margin: 0 0 8px; }
-.learn-toc-label { margin: 0 0 4px !important; font-size: 13px !important; font-weight: 700; color: var(--muted); }
-.learn-toc ol { margin: 0; padding-left: 20px; }
-.learn-toc li { font-size: 15px !important; margin: 3px 0 !important; }
-.learn-toc a { text-decoration: none; }
+.learn-toc {
+  margin: 0 0 8px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: linear-gradient(180deg, #fff, var(--accent-soft));
+}
+.learn-toc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 0 2px; }
+.learn-toc-icon { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--accent); }
+.learn-toc-icon svg { width: 16px; height: 16px; stroke: #fff; stroke-width: 2; stroke-linecap: round; fill: none; }
+.learn-toc-icon circle { fill: #fff; stroke: none; }
+.learn-toc-label { margin: 0 !important; font-size: 13px !important; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--heading); }
+.learn-toc-count { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--accent-hover); background: var(--accent-light); border-radius: 999px; padding: 3px 10px; }
+.learn-toc ol { list-style: none; margin: 0; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.learn-toc li { margin: 0 !important; font-size: 15px !important; animation: toc-in .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 40ms + .1s); }
+.learn-toc li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.learn-toc a {
+  display: flex; align-items: center; gap: 12px; height: 100%; padding: 10px 12px; border-radius: 12px;
+  text-decoration: none; color: var(--heading); font-weight: 600; line-height: 1.35;
+  background: #fff; border: 1px solid var(--border);
+  transition: border-color .2s ease, box-shadow .25s ease, transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+.learn-toc a:hover { color: var(--heading); border-color: rgba(154, 110, 58, .45); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(74, 48, 20, .1); }
+.learn-toc a:focus-visible { outline: 3px solid var(--growth); outline-offset: 2px; }
+.learn-toc-num {
+  flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+  font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent-hover); background: var(--accent-light);
+  transition: background-color .2s ease, color .2s ease;
+}
+.learn-toc a:hover .learn-toc-num { background: var(--accent); color: #fff; }
+.learn-toc-text { flex: 1; min-width: 0; }
+.learn-toc-arrow { flex: none; color: var(--accent); opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .25s cubic-bezier(.2, .7, .2, 1); }
+.learn-toc a:hover .learn-toc-arrow { opacity: 1; transform: none; }
+@keyframes toc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 560px) {
+  .learn-toc ol { grid-template-columns: 1fr; }
+  .learn-toc-arrow { opacity: .6; transform: none; }
+}
+
+/* Smooth jump + a brief highlight on the section you land on. */
+html { scroll-behavior: smooth; }
+.learn-article h2:target { animation: h-flash 1.6s ease-out; border-radius: 8px; }
+@keyframes h-flash { 0%, 30% { background: var(--accent-light); box-shadow: 0 0 0 8px var(--accent-light); } 100% { background: transparent; box-shadow: 0 0 0 8px transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .learn-toc li, .learn-article h2:target { animation: none; }
+  .learn-toc a, .learn-toc-arrow, .learn-toc-num { transition: none; }
+  .learn-toc a:hover { transform: none; }
+}
 .learn-article h2[id] { scroll-margin-top: 76px; }
 
 ul.mistakes { list-style: none; padding-left: 0 !important; }
