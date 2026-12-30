@@ -48,7 +48,8 @@ export const LESSONS = [
   { slug: 'expense-ratios',           category: 'risk',     tip: 'Watch the Expense Ratio',
     title: 'Watch the Expense Ratio: How Small Fees Add Up',
     short: 'A 1% annual fee can quietly cost tens of thousands over decades.',
-    related: ['index-funds-101', 'how-compounding-works', 'dollar-cost-averaging'], calculator: true },
+    related: ['index-funds-101', 'how-compounding-works', 'dollar-cost-averaging'], calculator: true,
+    banner: '/learn-banners/expense-ratios.jpg' },
 ];
 
 export const CALCULATOR = {
