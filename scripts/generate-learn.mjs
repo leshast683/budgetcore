@@ -147,14 +147,14 @@ function calculatorCard() {
       </a>`;
 }
 
-const appCta = (heading, text, image) => `
-      <aside class="learn-app-cta${image ? ' has-art' : ''}">
+const appCta = (heading, text, image, artLeft = false) => `
+      <aside class="learn-app-cta${image ? ' has-art' : ''}${artLeft ? ' art-left' : ''}">
         <div class="learn-app-cta-text">
           <h2>${esc(heading)}</h2>
           <p>${esc(text)}</p>
           <a class="learn-btn" href="${APP_LINK}">Track your investments in BudgetCore</a>
         </div>${image ? `
-        <img class="learn-app-cta-art" src="${image}" alt="" width="440" height="330" loading="lazy" />` : ''}
+        <img class="learn-app-cta-art" src="${image}" alt="" loading="lazy" />` : ''}
       </aside>`;
 
 function writePage(relPath, html) {
@@ -368,7 +368,7 @@ ${footer}`);
         <span class="lib-arrow" aria-hidden="true">→</span>
       </a>
     </section>
-    ${appCta('Ready to start?', 'BudgetCore keeps your investments, savings goals, and spending in one place.')}
+    ${appCta('Ready to start?', 'BudgetCore keeps your investments, savings goals, and spending in one place.', '/learn-banners/ready-to-start.png', true)}
   </main>
   <script type="module" src="/learn/library.js"></script>
 ${footer}`);
