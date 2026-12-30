@@ -262,7 +262,6 @@ ${footer}`);
   <main class="learn-wrap learn-main">
     ${breadcrumbs(crumbs)}
     <article class="learn-article">
-      <p class="learn-kicker">Calculator</p>
       <h1 class="visually-hidden">${esc(CALCULATOR.title)}</h1>
       <img class="learn-banner learn-banner-wide" src="/learn-banners/compound-interest-calculator.jpg" alt="${esc(CALCULATOR.title)}" width="1800" height="600" fetchpriority="high" />
       <p class="lede">Enter a starting amount, how much you'll add each month, an expected yearly return, and how long you'll invest. You'll see what you put in versus what growth added.</p>
