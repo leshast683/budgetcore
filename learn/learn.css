@@ -190,18 +190,74 @@ ul.mistakes li::before {
   background: #fde8e6; color: #c2412f; font-size: 13px; font-weight: 800; display: grid; place-items: center;
 }
 
+/* ---------- Action plan: a tickable stepper ---------- */
+/* No-JS fallback: numbered steps. */
 ol.checklist { list-style: none; padding-left: 0 !important; counter-reset: step; }
-ol.checklist li {
-  counter-increment: step; position: relative; display: flex; gap: 12px; align-items: flex-start;
-  background: #faf8f5; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 8px 0;
+ol.checklist > li {
+  counter-increment: step; position: relative; padding: 12px 14px 12px 50px; margin: 8px 0;
+  background: #faf8f5; border: 1px solid var(--border); border-radius: 14px;
 }
-ol.checklist li:not(:has(.checklist-box))::before {
-  content: counter(step); flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--accent);
-  color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; margin-top: 2px;
+ol.checklist > li::before {
+  content: counter(step); position: absolute; left: 14px; top: 14px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center;
 }
-.checklist-box { flex: 0 0 22px; width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--accent); cursor: pointer; }
-ol.checklist li.is-done { background: #f1f7ef; }
-ol.checklist li.is-done { color: var(--muted); }
+
+/* Enhanced (lesson.js): progress header + connected steps. */
+.plan {
+  margin: 14px 0 8px; padding: 18px 18px 8px; border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--accent-soft), #fff 70%); border: 1px solid var(--border);
+}
+.plan-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.plan-count { font-size: 14px; font-weight: 800; color: var(--heading); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plan-bar { flex: 1; height: 8px; border-radius: 999px; background: rgba(154, 110, 58, .14); overflow: hidden; }
+.plan-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--growth), var(--accent)); transition: width .6s cubic-bezier(.2, .7, .2, 1), background .4s ease; }
+.plan.is-complete .plan-bar span { background: linear-gradient(90deg, #5fae6b, #2d7a3a); }
+.plan-done-msg {
+  display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s ease, opacity .4s ease, margin .4s ease;
+  margin: 0; font-size: 14px; font-weight: 700; color: #2d7a3a;
+}
+.plan-done-msg > span { overflow: hidden; }
+.plan.is-complete .plan-done-msg { grid-template-rows: 1fr; opacity: 1; margin: 4px 0 6px; }
+
+.plan ol.checklist { margin: 0; }
+.plan ol.checklist > li {
+  display: flex; align-items: flex-start; gap: 14px; padding: 12px 6px; margin: 0;
+  background: none; border: 0; border-radius: 12px; cursor: pointer;
+  transition: background-color .2s ease;
+}
+.plan ol.checklist > li::before { content: none; }
+.plan ol.checklist > li:hover { background: rgba(154, 110, 58, .06); }
+/* Timeline line joining the step circles. */
+.plan ol.checklist > li:not(:last-child)::after {
+  content: ""; position: absolute; left: 21px; top: 44px; bottom: -12px; width: 2px; border-radius: 2px;
+  background: rgba(154, 110, 58, .18); transition: background-color .3s ease;
+}
+.plan ol.checklist > li.is-done:not(:last-child)::after { background: #8cc597; }
+
+.plan-check {
+  position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: grid; place-items: center; font: inherit; font-size: 14px; font-weight: 800;
+  color: var(--accent-hover); background: #fff; border: 2px solid rgba(154, 110, 58, .35);
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .15s ease;
+}
+.plan-check:hover { border-color: var(--accent); }
+.plan-check:active { transform: scale(.9); }
+.plan-check:focus-visible { outline: 3px solid var(--growth); outline-offset: 2px; }
+.plan-check svg { position: absolute; width: 16px; height: 16px; opacity: 0; transform: scale(.4); }
+.plan-check svg path { stroke-dasharray: 22; stroke-dashoffset: 22; }
+.is-done .plan-check { background: #2d7a3a; border-color: #2d7a3a; color: transparent; animation: plan-pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+.is-done .plan-check svg { opacity: 1; transform: none; transition: opacity .15s ease, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.is-done .plan-check svg path { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .08s; }
+@keyframes plan-pop { 0% { transform: scale(1); } 45% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+.plan-text { flex: 1; min-width: 0; padding-top: 4px; line-height: 1.55; transition: color .25s ease; }
+.plan-text a { cursor: pointer; }
+.is-done .plan-text { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, .25); }
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-bar span, .plan-done-msg, .plan-check, .plan-check svg, .plan-check svg path, .plan-text { transition: none; }
+  .is-done .plan-check { animation: none; }
+}
 
 .faq details { border: 1px solid var(--border); border-radius: 12px; margin: 8px 0; background: #fff; }
 .faq summary {
