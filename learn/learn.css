@@ -455,7 +455,7 @@ ol.checklist > li::before {
 .learn-figure { margin: 24px 0; }
 .learn-figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .learn-h-icon { display: flex; align-items: center; gap: 12px; }
-.learn-h-icon img { flex: none; width: 64px; height: 64px; }
+.learn-h-icon img { flex: none; width: auto; height: 64px; }
 .learn-app-cta.has-art { display: flex; align-items: center; gap: 20px; }
 .learn-app-cta-text { flex: 1; min-width: 0; }
 .learn-app-cta-art { flex: none; width: 160px; height: auto; }
