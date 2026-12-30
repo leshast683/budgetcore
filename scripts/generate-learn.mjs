@@ -258,12 +258,13 @@ ${footer}`);
       breadcrumbLd(crumbs),
     ],
   };
-  writePage(`${CALCULATOR.slug}/index.html`, `${head({ title: `${CALCULATOR.title} | BudgetCore Learn`, description: CALCULATOR.description, path, jsonLd })}
+  writePage(`${CALCULATOR.slug}/index.html`, `${head({ title: `${CALCULATOR.title} | BudgetCore Learn`, description: CALCULATOR.description, path, jsonLd, image: '/learn-banners/compound-interest-calculator.jpg' })}
   <main class="learn-wrap learn-main">
     ${breadcrumbs(crumbs)}
     <article class="learn-article">
       <p class="learn-kicker">Calculator</p>
-      <h1>${esc(CALCULATOR.title)}</h1>
+      <h1 class="visually-hidden">${esc(CALCULATOR.title)}</h1>
+      <img class="learn-banner learn-banner-wide" src="/learn-banners/compound-interest-calculator.jpg" alt="${esc(CALCULATOR.title)}" width="1800" height="600" fetchpriority="high" />
       <p class="lede">Enter a starting amount, how much you'll add each month, an expected yearly return, and how long you'll invest. You'll see what you put in versus what growth added.</p>
 
       <form class="calc" id="calc" novalidate>
