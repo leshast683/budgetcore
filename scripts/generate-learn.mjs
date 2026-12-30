@@ -89,7 +89,7 @@ function head({ title, description, path, jsonLd }) {
 <body class="learn">
   <header class="learn-header">
     <div class="learn-wrap learn-header-row">
-      <a class="learn-brand" href="/learn/"><img src="/budgetly.png" alt="" width="28" height="28" /><span>BudgetCore <em>Learn</em></span></a>
+      <a class="learn-brand" href="/learn/"><img src="/learn-mark.png" alt="" width="32" height="32" /><span>BudgetCore <em>Learn</em></span></a>
       <a class="learn-header-cta" href="${APP_LINK}">Open BudgetCore</a>
     </div>
   </header>`;
