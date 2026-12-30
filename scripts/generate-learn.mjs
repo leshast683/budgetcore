@@ -19,6 +19,22 @@ const catById = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
 // Illustrations shown beside specific section headings: on every lesson,
 // plus any a lesson adds with `icons` in lessons.mjs.
+// Alt text for the coin illustrations (heading icons and app cards).
+const ART_ALT = {
+  '/learn-banners/common-mistakes-v2.png': 'Coin mascot holding a checklist and pointing at a red X, warning about common mistakes',
+  '/learn-banners/where-your-100-goes.png': 'Curious coin mascot holding a $100 bill',
+  '/learn-banners/how-much-to-save.png': 'Winking coin mascot pointing at a savings jar filling with coins',
+  '/learn-banners/time-and-risk.png': 'Coin mascot holding an hourglass',
+  '/learn-banners/simple-vs-compound-v2.png': 'Coin mascot showing a small and a much taller stack of coins growing over time',
+  '/learn-banners/two-kinds-of-risk.png': 'Coin mascot pointing at a pie chart of stocks, real estate, gold and other investments',
+  '/learn-banners/why-investors-like-them.png': 'Coin mascot giving a thumbs up while holding a clipboard with charts',
+  '/learn-banners/what-dca-means.png': 'Coin mascot holding a calendar with checked-off months next to growing coin stacks',
+  '/learn-banners/put-into-practice.png': 'Coin mascot holding a tablet with a rising chart next to growing coin stacks',
+  '/learn-banners/ready-to-start.png': 'Coin mascot giving a thumbs up with a goals checklist and a savings goals jar',
+  '/learn-banners/track-the-real-thing.png': 'Coin mascot holding a calculator and pointing at a growing investment chart',
+};
+const artAlt = src => ART_ALT[src] || '';
+
 const SHARED_ICONS = { 'common-mistakes': '/learn-banners/common-mistakes-v2.png' };
 
 function readContent(slug, icons = {}) {
@@ -53,7 +69,7 @@ function readContent(slug, icons = {}) {
     toc.push({ id, text });
     const icon = icons[id] || SHARED_ICONS[id];
     if (icon) {
-      return `<h2 id="${id}" class="learn-h-icon"><img src="${icon}" alt="" width="64" height="64" loading="lazy" />${inner}</h2>`;
+      return `<h2 id="${id}" class="learn-h-icon"><img src="${icon}" alt="${esc(artAlt(icon))}" width="64" height="64" loading="lazy" />${inner}</h2>`;
     }
     return `<h2 id="${id}">${inner}</h2>`;
   });
@@ -97,7 +113,7 @@ const published = LESSONS
   .map((l, i) => ({ ...l, step: i + 1 }));
 const isPublished = slug => published.some(l => l.slug === slug);
 
-function head({ title, description, path, jsonLd, image }) {
+function head({ title, description, path, jsonLd, image, imageAlt = '', imageSize = [1600, 800], keywords = '', type = 'article' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,14 +121,23 @@ function head({ title, description, path, jsonLd, image }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
+  ${keywords ? `<meta name="keywords" content="${esc(keywords)}" />\n  ` : ''}<meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${SITE}${path}" />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="${type}" />
   <meta property="og:site_name" content="BudgetCore" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${SITE}${path}" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
   ${image ? `<meta property="og:image" content="${SITE}${image}" />
-  <meta name="twitter:card" content="summary_large_image" />` : '<meta name="twitter:card" content="summary" />'}
+  <meta property="og:image:width" content="${imageSize[0]}" />
+  <meta property="og:image:height" content="${imageSize[1]}" />
+  <meta property="og:image:alt" content="${esc(imageAlt || title)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="${SITE}${image}" />
+  <meta name="twitter:image:alt" content="${esc(imageAlt || title)}" />` : '<meta name="twitter:card" content="summary" />'}
   <link rel="icon" type="image/jpeg" sizes="64x64" href="/favicon.jpg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -124,7 +149,7 @@ function head({ title, description, path, jsonLd, image }) {
 <body class="learn">
   <header class="learn-header">
     <div class="learn-wrap learn-header-row">
-      <a class="learn-brand" href="/learn/"><img src="/learn-mark.png" alt="" width="32" height="32" /><span>BudgetCore <em>Learn</em></span></a>
+      <a class="learn-brand" href="/learn/"><img src="/learn-mark.png" alt="BudgetCore logo" width="32" height="32" /><span>BudgetCore <em>Learn</em></span></a>
       <a class="learn-header-cta" href="${APP_LINK}">Open BudgetCore</a>
     </div>
   </header>`;
@@ -185,7 +210,7 @@ const appCta = (heading, text, image, artClass = '') => `
           <p>${esc(text)}</p>
           <a class="learn-btn" href="${APP_LINK}">Track your investments in BudgetCore</a>
         </div>${image ? `
-        <img class="learn-app-cta-art" src="${image}" alt="" loading="lazy" />` : ''}
+        <img class="learn-app-cta-art" src="${image}" alt="${esc(artAlt(image))}" loading="lazy" />` : ''}
       </aside>`;
 
 function writePage(relPath, html) {
@@ -216,6 +241,9 @@ published.forEach((l, i) => {
         mainEntityOfPage: `${SITE}${path}`,
         publisher: { '@type': 'Organization', name: 'BudgetCore', url: SITE },
         articleSection: cat.title,
+        inLanguage: 'en-US',
+        ...(l.keywords ? { keywords: l.keywords } : {}),
+        ...(l.banner ? { image: `${SITE}${l.banner}` } : {}),
       },
       breadcrumbLd(crumbs),
       ...(l.content.faq.length ? [{
@@ -228,7 +256,7 @@ published.forEach((l, i) => {
     ],
   };
 
-  writePage(`${l.slug}/index.html`, `${head({ title: `${l.title} | BudgetCore Learn`, description: l.content.description, path, jsonLd, image: l.banner })}
+  writePage(`${l.slug}/index.html`, `${head({ title: l.seoTitle || `${l.title} | BudgetCore Learn`, description: l.content.description, path, jsonLd, image: l.banner, imageAlt: l.title, keywords: l.keywords })}
   <main class="learn-wrap learn-main">
     ${breadcrumbs(crumbs)}
     <article class="learn-article" data-slug="${l.slug}">
@@ -289,7 +317,7 @@ ${footer}`);
       breadcrumbLd(crumbs),
     ],
   };
-  writePage(`${CALCULATOR.slug}/index.html`, `${head({ title: `${CALCULATOR.title} | BudgetCore Learn`, description: CALCULATOR.description, path, jsonLd, image: '/learn-banners/compound-interest-calculator.jpg' })}
+  writePage(`${CALCULATOR.slug}/index.html`, `${head({ title: CALCULATOR.seoTitle, description: CALCULATOR.description, path, jsonLd, image: '/learn-banners/compound-interest-calculator.jpg', imageAlt: CALCULATOR.title, imageSize: [1800, 600], keywords: CALCULATOR.keywords, type: 'website' })}
   <main class="learn-wrap learn-main">
     ${breadcrumbs(crumbs)}
     <article class="learn-article">
@@ -362,7 +390,7 @@ ${footer}`);
       </li>`;
   const totalMin = published.reduce((n, l) => n + l.content.minutes, 0);
 
-  writePage('index.html', `${head({ title: 'Learn to Invest: Free Investing Lessons | BudgetCore', description, path, jsonLd, image: '/learn-banners/learn-library-v2.jpg' })}
+  writePage('index.html', `${head({ title: 'Learn to Invest: Free Investing Lessons | BudgetCore', description, path, jsonLd, image: '/learn-banners/learn-library-v2.jpg', imageAlt: 'Learn to Invest: quick, simple lessons to build your confidence', imageSize: [1800, 600], keywords: 'learn to invest, investing for beginners, free investing lessons, how to start investing, investing basics, personal finance education', type: 'website' })}
   <main class="learn-wrap learn-main">
     <section class="learn-hero">
       <h1 class="visually-hidden">Learn to Invest: quick, simple lessons to build your confidence</h1>
