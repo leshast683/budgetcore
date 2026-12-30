@@ -248,3 +248,5 @@ ol.checklist li.is-done { color: var(--muted); }
 /* Lesson banner (replaces the visible title when a lesson has one) */
 .learn-banner { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; border-radius: 16px; margin: 4px 0 24px; background: #f6ece2; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.learn-figure { margin: 24px 0; }
+.learn-figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
