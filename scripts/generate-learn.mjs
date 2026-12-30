@@ -65,6 +65,16 @@ function readContent(slug, icons = {}) {
       a: a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
     }));
 
+  // FAQ accordion markup (after the FAQPage data above is extracted).
+  body = body.replace(/<div class="faq">([\s\S]*?)<\/div>/, (_, inner) => {
+    let n = 0;
+    const items = inner.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g, (__, q, a) => {
+      n += 1;
+      return `<details class="faq-item" style="--i:${n - 1}"><summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-text">${q.trim()}</span><span class="faq-toggle" aria-hidden="true"></span></summary><div class="faq-a">${a.trim()}</div></details>`;
+    });
+    return `<div class="faq"><div class="faq-head"><span class="faq-count">${n} questions</span><button type="button" class="faq-all" hidden>Expand all</button></div>${items}</div>`;
+  });
+
   // The "On this page" list goes right after the 30-second summary.
   if (toc.length >= 3) {
     const tocHtml = `<nav class="learn-toc" aria-label="On this page"><div class="learn-toc-head"><span class="learn-toc-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5h9M7 10h9M7 15h9"/><circle cx="3.5" cy="5" r="1.2"/><circle cx="3.5" cy="10" r="1.2"/><circle cx="3.5" cy="15" r="1.2"/></svg></span><p class="learn-toc-label">On this page</p><span class="learn-toc-count">${toc.length} sections</span></div><ol>${

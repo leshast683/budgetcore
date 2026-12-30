@@ -164,3 +164,39 @@ if (mistakes && 'IntersectionObserver' in window && !window.matchMedia('(prefers
   mio.observe(mistakes);
 }
 
+// FAQ: smooth open/close and an "Expand all" toggle.
+const faqItems = [...document.querySelectorAll('.faq-item')];
+if (faqItems.length) {
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const allBtn = document.querySelector('.faq-all');
+  const syncAll = () => {
+    const allOpen = faqItems.every(d => d.open);
+    allBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+  };
+  const setOpen = (d, open) => {
+    if (d.open === open) return;
+    const panel = d.querySelector('.faq-a');
+    if (!smooth || !panel.animate) { d.open = open; syncAll(); return; }
+    d.getAnimations?.().forEach(a => a.cancel());
+    if (open) {
+      d.open = true;
+      const h = panel.scrollHeight;
+      panel.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    } else {
+      const h = panel.scrollHeight;
+      const anim = panel.animate([{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 240, easing: 'ease-in' });
+      anim.onfinish = () => { d.open = false; syncAll(); };
+    }
+    syncAll();
+  };
+  faqItems.forEach(d => {
+    d.querySelector('summary').addEventListener('click', (e) => { e.preventDefault(); setOpen(d, !d.open); });
+  });
+  allBtn.hidden = false;
+  allBtn.addEventListener('click', () => {
+    const open = !faqItems.every(d => d.open);
+    faqItems.forEach(d => setOpen(d, open));
+  });
+  syncAll();
+}
+
