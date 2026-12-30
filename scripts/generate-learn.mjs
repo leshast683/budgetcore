@@ -63,7 +63,7 @@ const published = LESSONS
   .map((l, i) => ({ ...l, step: i + 1 }));
 const isPublished = slug => published.some(l => l.slug === slug);
 
-function head({ title, description, path, jsonLd }) {
+function head({ title, description, path, jsonLd, image }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -77,7 +77,8 @@ function head({ title, description, path, jsonLd }) {
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${SITE}${path}" />
-  <meta name="twitter:card" content="summary" />
+  ${image ? `<meta property="og:image" content="${SITE}${image}" />
+  <meta name="twitter:card" content="summary_large_image" />` : '<meta name="twitter:card" content="summary" />'}
   <link rel="icon" type="image/jpeg" sizes="64x64" href="/favicon.jpg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -187,12 +188,15 @@ published.forEach((l, i) => {
     ],
   };
 
-  writePage(`${l.slug}/index.html`, `${head({ title: `${l.title} | BudgetCore Learn`, description: l.content.description, path, jsonLd })}
+  writePage(`${l.slug}/index.html`, `${head({ title: `${l.title} | BudgetCore Learn`, description: l.content.description, path, jsonLd, image: l.banner })}
   <main class="learn-wrap learn-main">
     ${breadcrumbs(crumbs)}
     <article class="learn-article" data-slug="${l.slug}">
       <p class="learn-kicker">Lesson ${l.step} of ${published.length} · ${esc(cat.title)} · ${l.content.minutes} min read</p>
-      <h1>${esc(l.title)}</h1>
+      ${l.banner
+        ? `<h1 class="visually-hidden">${esc(l.title)}</h1>
+      <img class="learn-banner" src="${l.banner}" alt="${esc(l.title)}" width="1600" height="800" fetchpriority="high" />`
+        : `<h1>${esc(l.title)}</h1>`}
       ${l.content.body}
       <p class="learn-done-row"><button type="button" class="learn-done-btn" id="learn-done-btn" hidden>Mark lesson as read</button></p>
     </article>

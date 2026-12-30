@@ -244,3 +244,7 @@ ol.checklist li.is-done { color: var(--muted); }
 .learn-browse-h { font-size: 24px; font-weight: 800; margin: 40px 0 0; }
 .learn-card-done { display: none; margin-left: 8px; color: #2d7a3a; }
 .learn-card.is-read .learn-card-done { display: inline; }
+
+/* Lesson banner (replaces the visible title when a lesson has one) */
+.learn-banner { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; border-radius: 16px; margin: 4px 0 24px; background: #f6ece2; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
