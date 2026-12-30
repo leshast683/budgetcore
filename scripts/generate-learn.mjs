@@ -330,11 +330,11 @@ ${footer}`);
     </section>`;
   }).join('');
 
-  writePage('index.html', `${head({ title: 'Learn to Invest: Free Investing Lessons | BudgetCore', description, path, jsonLd })}
+  writePage('index.html', `${head({ title: 'Learn to Invest: Free Investing Lessons | BudgetCore', description, path, jsonLd, image: '/learn-banners/learn-library.jpg' })}
   <main class="learn-wrap learn-main">
     <section class="learn-hero">
-      <p class="learn-kicker">Learn to Invest</p>
-      <h1>Quick, simple lessons to build your confidence</h1>
+      <h1 class="visually-hidden">Learn to Invest: quick, simple lessons to build your confidence</h1>
+      <img class="learn-banner" src="/learn-banners/learn-library.jpg" alt="Learn to Invest: quick, simple lessons to build your confidence" width="1600" height="800" fetchpriority="high" />
       <p class="lede">Short, plain-English guides to how investing works: no jargon, no hype. Each lesson has a 30-second summary, a worked example, common mistakes, and a checklist you can act on this week.</p>
     </section>
 
