@@ -600,3 +600,4 @@ ol.checklist > li::before {
 .tldr.is-done .tldr-time { color: #a8dcb0; }
 
 @media (prefers-reduced-motion: reduce) { .tldr { animation: none; } }
+.learn-h-icon img[src*="simple-vs-compound"] { height: 54px; }
