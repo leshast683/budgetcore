@@ -31,6 +31,9 @@ function readContent(slug) {
     const text = inner.replace(/<[^>]+>/g, '').trim();
     const id = text.toLowerCase().replace(/&amp;/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     toc.push({ id, text });
+    if (id === 'common-mistakes') {
+      return `<h2 id="${id}" class="learn-h-icon"><img src="/learn-banners/common-mistakes.png" alt="" width="64" height="64" loading="lazy" />${inner}</h2>`;
+    }
     return `<h2 id="${id}">${inner}</h2>`;
   });
 
