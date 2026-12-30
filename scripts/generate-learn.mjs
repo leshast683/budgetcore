@@ -147,8 +147,8 @@ function calculatorCard() {
       </a>`;
 }
 
-const appCta = (heading, text, image, artLeft = false) => `
-      <aside class="learn-app-cta${image ? ' has-art' : ''}${artLeft ? ' art-left' : ''}">
+const appCta = (heading, text, image, artClass = '') => `
+      <aside class="learn-app-cta${image ? ' has-art' : ''}${artClass ? ` ${artClass}` : ''}">
         <div class="learn-app-cta-text">
           <h2>${esc(heading)}</h2>
           <p>${esc(text)}</p>
@@ -368,7 +368,7 @@ ${footer}`);
         <span class="lib-arrow" aria-hidden="true">→</span>
       </a>
     </section>
-    ${appCta('Ready to start?', 'BudgetCore keeps your investments, savings goals, and spending in one place.', '/learn-banners/ready-to-start.png', true)}
+    ${appCta('Ready to start?', 'BudgetCore keeps your investments, savings goals, and spending in one place.', '/learn-banners/ready-to-start.png', 'art-sm')}
   </main>
   <script type="module" src="/learn/library.js"></script>
 ${footer}`);
