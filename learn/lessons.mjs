@@ -25,7 +25,7 @@ export const LESSONS = [
     short: 'Why small, consistent contributions add up faster than you think.',
     related: ['time-horizon', 'dollar-cost-averaging', 'expense-ratios'], calculator: true,
     banner: '/learn-banners/how-compounding-works-v2.jpg',
-    icons: { 'simple-growth-vs-compound-growth': '/learn-banners/simple-vs-compound.png' } },
+    icons: { 'why-time-is-the-biggest-lever': '/learn-banners/simple-vs-compound.png' } },
   { slug: 'emergency-fund-first',     category: 'basics',   tip: 'Emergency Fund First',
     title: 'Build Your Emergency Fund First',
     short: 'Aim for 3–6 months of expenses in cash before investing.',
