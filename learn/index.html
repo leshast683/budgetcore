@@ -35,113 +35,123 @@
       <p class="lede">Short, plain-English guides to how investing works: no jargon, no hype. Each lesson has a 30-second summary, a worked example, common mistakes, and a checklist you can act on this week.</p>
     </section>
 
-    <section class="learn-path" id="start-here" aria-labelledby="h-path">
-      <div class="learn-path-head">
+    <section class="lib" id="start-here" aria-labelledby="h-lessons">
+      <div class="lib-head">
         <div>
-          <h2 id="h-path">Start here</h2>
-          <p class="learn-section-blurb">New to investing? Read these in order. Each builds on the last.</p>
+          <h2 id="h-lessons">All lessons</h2>
+          <p class="learn-section-blurb">8 short lessons, about 34 minutes in total. New to investing? Read them in order; each builds on the last.</p>
         </div>
         <p class="learn-progress" id="learn-progress" hidden><span id="learn-progress-text"></span><span class="learn-progress-bar"><span id="learn-progress-fill"></span></span></p>
       </div>
-      <ol class="learn-path-list">
-      <li data-slug="investing-basics"><a href="/learn/investing-basics/"><span class="learn-path-num">1</span><img class="learn-path-thumb" src="/learn-banners/thumbs/investing-basics.jpg" alt="" width="640" height="320" loading="lazy" /><span class="learn-path-text"><strong>Investing Basics: What Actually Happens When You Invest $100</strong><span>What actually happens when you invest $100?</span></span><span class="learn-path-meta">4 min</span></a></li>
-      <li data-slug="emergency-fund-first"><a href="/learn/emergency-fund-first/"><span class="learn-path-num">2</span><img class="learn-path-thumb" src="/learn-banners/thumbs/emergency-fund-first.jpg" alt="" width="640" height="320" loading="lazy" /><span class="learn-path-text"><strong>Build Your Emergency Fund First</strong><span>Aim for 3–6 months of expenses in cash before investing.</span></span><span class="learn-path-meta">5 min</span></a></li>
-      <li data-slug="time-horizon"><a href="/learn/time-horizon/"><span class="learn-path-num">3</span><img class="learn-path-thumb" src="/learn-banners/thumbs/time-horizon.jpg" alt="" width="640" height="320" loading="lazy" /><span class="learn-path-text"><strong>Know Your Time Horizon</strong><span>Money you'll need within 2–3 years usually doesn't belong in stocks.</span></span><span class="learn-path-meta">4 min</span></a></li>
-      <li data-slug="how-compounding-works"><a href="/learn/how-compounding-works/"><span class="learn-path-num">4</span><img class="learn-path-thumb" src="/learn-banners/thumbs/how-compounding-works.jpg" alt="" width="640" height="320" loading="lazy" /><span class="learn-path-text"><strong>How Compounding Works</strong><span>Why small, consistent contributions add up faster than you think.</span></span><span class="learn-path-meta">4 min</span></a></li>
-      <li data-slug="risk-and-diversification"><a href="/learn/risk-and-diversification/"><span class="learn-path-num">5</span><img class="learn-path-thumb" src="/learn-banners/thumbs/risk-and-diversification.jpg" alt="" width="640" height="320" loading="lazy" /><span class="learn-path-text"><strong>Risk &amp; Diversification</strong><span>Why spreading your money across investments matters.</span></span><span class="learn-path-meta">4 min</span></a></li>
-      <li data-slug="index-funds-101"><a href="/learn/index-funds-101/"><span class="learn-path-num">6</span><img class="learn-path-thumb" src="/learn-banners/thumbs/index-funds-101.jpg" alt="" width="640" height="320" loading="lazy" /><span class="learn-path-text"><strong>Index Funds 101</strong><span>One low-cost fund can own hundreds of companies at once.</span></span><span class="learn-path-meta">4 min</span></a></li>
-      <li data-slug="expense-ratios"><a href="/learn/expense-ratios/"><span class="learn-path-num">7</span><img class="learn-path-thumb" src="/learn-banners/thumbs/expense-ratios.jpg" alt="" width="640" height="320" loading="lazy" /><span class="learn-path-text"><strong>Watch the Expense Ratio: How Small Fees Add Up</strong><span>A 1% annual fee can quietly cost tens of thousands over decades.</span></span><span class="learn-path-meta">4 min</span></a></li>
-      <li data-slug="dollar-cost-averaging"><a href="/learn/dollar-cost-averaging/"><span class="learn-path-num">8</span><img class="learn-path-thumb" src="/learn-banners/thumbs/dollar-cost-averaging.jpg" alt="" width="640" height="320" loading="lazy" /><span class="learn-path-text"><strong>Dollar-Cost Averaging</strong><span>Investing the same amount on a schedule smooths out price swings.</span></span><span class="learn-path-meta">5 min</span></a></li>
+      <div class="lib-filters" id="lib-filters" role="group" aria-label="Filter lessons by topic" hidden>
+        <button type="button" class="lib-chip" data-filter="all" aria-pressed="true">All <span>8</span></button>
+        <button type="button" class="lib-chip" data-filter="basics" aria-pressed="false" title="Start here: how investing works and how to get ready.">Basics <span>4</span></button>
+        <button type="button" class="lib-chip" data-filter="strategy" aria-pressed="false" title="Simple, proven ways to put money to work.">Strategy <span>2</span></button>
+        <button type="button" class="lib-chip" data-filter="risk" aria-pressed="false" title="What can go wrong, and the costs that quietly add up.">Risk &amp; Costs <span>2</span></button>
+      </div>
+      <p class="lib-filter-blurb" id="lib-filter-blurb" aria-live="polite"></p>
+      <ol class="lib-list" id="lib-list">
+      <li class="lib-item" data-cat="basics" data-slug="investing-basics" style="--i:0;view-transition-name:lib-investing-basics">
+        <a class="lib-card" href="/learn/investing-basics/">
+          <span class="lib-media"><img src="/learn-banners/thumbs/investing-basics.jpg" alt="" width="640" height="320" /><span class="lib-step" aria-hidden="true">1</span></span>
+          <span class="lib-body">
+            <span class="lib-meta"><span class="lib-cat">Basics</span><span class="lib-badge lib-badge-next">Up next</span><span class="lib-badge lib-badge-done">✓ Read</span></span>
+            <strong class="lib-title"><span class="visually-hidden">Lesson 1: </span>Investing Basics: What Actually Happens When You Invest $100</strong>
+            <span class="lib-text">What actually happens when you invest $100?</span>
+            <span class="lib-foot">4 min read <span class="lib-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="lib-item" data-cat="basics" data-slug="emergency-fund-first" style="--i:1;view-transition-name:lib-emergency-fund-first">
+        <a class="lib-card" href="/learn/emergency-fund-first/">
+          <span class="lib-media"><img src="/learn-banners/thumbs/emergency-fund-first.jpg" alt="" width="640" height="320" /><span class="lib-step" aria-hidden="true">2</span></span>
+          <span class="lib-body">
+            <span class="lib-meta"><span class="lib-cat">Basics</span><span class="lib-badge lib-badge-next">Up next</span><span class="lib-badge lib-badge-done">✓ Read</span></span>
+            <strong class="lib-title"><span class="visually-hidden">Lesson 2: </span>Build Your Emergency Fund First</strong>
+            <span class="lib-text">Aim for 3–6 months of expenses in cash before investing.</span>
+            <span class="lib-foot">5 min read <span class="lib-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="lib-item" data-cat="basics" data-slug="time-horizon" style="--i:2;view-transition-name:lib-time-horizon">
+        <a class="lib-card" href="/learn/time-horizon/">
+          <span class="lib-media"><img src="/learn-banners/thumbs/time-horizon.jpg" alt="" width="640" height="320" /><span class="lib-step" aria-hidden="true">3</span></span>
+          <span class="lib-body">
+            <span class="lib-meta"><span class="lib-cat">Basics</span><span class="lib-badge lib-badge-next">Up next</span><span class="lib-badge lib-badge-done">✓ Read</span></span>
+            <strong class="lib-title"><span class="visually-hidden">Lesson 3: </span>Know Your Time Horizon</strong>
+            <span class="lib-text">Money you'll need within 2–3 years usually doesn't belong in stocks.</span>
+            <span class="lib-foot">4 min read <span class="lib-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="lib-item" data-cat="basics" data-slug="how-compounding-works" style="--i:3;view-transition-name:lib-how-compounding-works">
+        <a class="lib-card" href="/learn/how-compounding-works/">
+          <span class="lib-media"><img src="/learn-banners/thumbs/how-compounding-works.jpg" alt="" width="640" height="320" loading="lazy" /><span class="lib-step" aria-hidden="true">4</span></span>
+          <span class="lib-body">
+            <span class="lib-meta"><span class="lib-cat">Basics</span><span class="lib-badge lib-badge-next">Up next</span><span class="lib-badge lib-badge-done">✓ Read</span></span>
+            <strong class="lib-title"><span class="visually-hidden">Lesson 4: </span>How Compounding Works</strong>
+            <span class="lib-text">Why small, consistent contributions add up faster than you think.</span>
+            <span class="lib-foot">4 min read <span class="lib-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="lib-item" data-cat="risk" data-slug="risk-and-diversification" style="--i:4;view-transition-name:lib-risk-and-diversification">
+        <a class="lib-card" href="/learn/risk-and-diversification/">
+          <span class="lib-media"><img src="/learn-banners/thumbs/risk-and-diversification.jpg" alt="" width="640" height="320" loading="lazy" /><span class="lib-step" aria-hidden="true">5</span></span>
+          <span class="lib-body">
+            <span class="lib-meta"><span class="lib-cat">Risk &amp; Costs</span><span class="lib-badge lib-badge-next">Up next</span><span class="lib-badge lib-badge-done">✓ Read</span></span>
+            <strong class="lib-title"><span class="visually-hidden">Lesson 5: </span>Risk &amp; Diversification</strong>
+            <span class="lib-text">Why spreading your money across investments matters.</span>
+            <span class="lib-foot">4 min read <span class="lib-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="lib-item" data-cat="strategy" data-slug="index-funds-101" style="--i:5;view-transition-name:lib-index-funds-101">
+        <a class="lib-card" href="/learn/index-funds-101/">
+          <span class="lib-media"><img src="/learn-banners/thumbs/index-funds-101.jpg" alt="" width="640" height="320" loading="lazy" /><span class="lib-step" aria-hidden="true">6</span></span>
+          <span class="lib-body">
+            <span class="lib-meta"><span class="lib-cat">Strategy</span><span class="lib-badge lib-badge-next">Up next</span><span class="lib-badge lib-badge-done">✓ Read</span></span>
+            <strong class="lib-title"><span class="visually-hidden">Lesson 6: </span>Index Funds 101</strong>
+            <span class="lib-text">One low-cost fund can own hundreds of companies at once.</span>
+            <span class="lib-foot">4 min read <span class="lib-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="lib-item" data-cat="risk" data-slug="expense-ratios" style="--i:6;view-transition-name:lib-expense-ratios">
+        <a class="lib-card" href="/learn/expense-ratios/">
+          <span class="lib-media"><img src="/learn-banners/thumbs/expense-ratios.jpg" alt="" width="640" height="320" loading="lazy" /><span class="lib-step" aria-hidden="true">7</span></span>
+          <span class="lib-body">
+            <span class="lib-meta"><span class="lib-cat">Risk &amp; Costs</span><span class="lib-badge lib-badge-next">Up next</span><span class="lib-badge lib-badge-done">✓ Read</span></span>
+            <strong class="lib-title"><span class="visually-hidden">Lesson 7: </span>Watch the Expense Ratio: How Small Fees Add Up</strong>
+            <span class="lib-text">A 1% annual fee can quietly cost tens of thousands over decades.</span>
+            <span class="lib-foot">4 min read <span class="lib-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="lib-item" data-cat="strategy" data-slug="dollar-cost-averaging" style="--i:7;view-transition-name:lib-dollar-cost-averaging">
+        <a class="lib-card" href="/learn/dollar-cost-averaging/">
+          <span class="lib-media"><img src="/learn-banners/thumbs/dollar-cost-averaging.jpg" alt="" width="640" height="320" loading="lazy" /><span class="lib-step" aria-hidden="true">8</span></span>
+          <span class="lib-body">
+            <span class="lib-meta"><span class="lib-cat">Strategy</span><span class="lib-badge lib-badge-next">Up next</span><span class="lib-badge lib-badge-done">✓ Read</span></span>
+            <strong class="lib-title"><span class="visually-hidden">Lesson 8: </span>Dollar-Cost Averaging</strong>
+            <span class="lib-text">Investing the same amount on a schedule smooths out price swings.</span>
+            <span class="lib-foot">5 min read <span class="lib-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
       </ol>
     </section>
 
-    <h2 class="learn-browse-h">Browse by topic</h2>
-
-    <section class="learn-section" id="basics" aria-labelledby="h-basics">
-      <h2 id="h-basics">Basics</h2>
-      <p class="learn-section-blurb">Start here: how investing works and how to get ready.</p>
-      <div class="learn-grid">
-      <a class="learn-card has-thumb" href="/learn/investing-basics/" data-slug="investing-basics">
-        <img class="learn-card-thumb" src="/learn-banners/thumbs/investing-basics.jpg" alt="" width="640" height="320" loading="lazy" />
-        <span class="learn-card-cat">Basics<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
-        <span class="learn-card-title">Investing Basics: What Actually Happens When You Invest $100</span>
-        <span class="learn-card-text">What actually happens when you invest $100?</span>
-        <span class="learn-card-meta">4 min read <span aria-hidden="true">›</span></span>
+    <section class="lib-tools" id="calculators" aria-labelledby="h-calculators">
+      <h2 id="h-calculators">Run your own numbers</h2>
+      <a class="lib-tool" href="/learn/compound-interest-calculator/">
+        <span class="lib-tool-icon" aria-hidden="true">%</span>
+        <span class="lib-body">
+          <strong class="lib-title">Compound Interest Calculator</strong>
+          <span class="lib-text">See how a starting amount plus monthly contributions can grow.</span>
+        </span>
+        <span class="lib-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="learn-card has-thumb" href="/learn/emergency-fund-first/" data-slug="emergency-fund-first">
-        <img class="learn-card-thumb" src="/learn-banners/thumbs/emergency-fund-first.jpg" alt="" width="640" height="320" loading="lazy" />
-        <span class="learn-card-cat">Basics<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
-        <span class="learn-card-title">Build Your Emergency Fund First</span>
-        <span class="learn-card-text">Aim for 3–6 months of expenses in cash before investing.</span>
-        <span class="learn-card-meta">5 min read <span aria-hidden="true">›</span></span>
-      </a>
-      <a class="learn-card has-thumb" href="/learn/time-horizon/" data-slug="time-horizon">
-        <img class="learn-card-thumb" src="/learn-banners/thumbs/time-horizon.jpg" alt="" width="640" height="320" loading="lazy" />
-        <span class="learn-card-cat">Basics<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
-        <span class="learn-card-title">Know Your Time Horizon</span>
-        <span class="learn-card-text">Money you'll need within 2–3 years usually doesn't belong in stocks.</span>
-        <span class="learn-card-meta">4 min read <span aria-hidden="true">›</span></span>
-      </a>
-      <a class="learn-card has-thumb" href="/learn/how-compounding-works/" data-slug="how-compounding-works">
-        <img class="learn-card-thumb" src="/learn-banners/thumbs/how-compounding-works.jpg" alt="" width="640" height="320" loading="lazy" />
-        <span class="learn-card-cat">Basics<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
-        <span class="learn-card-title">How Compounding Works</span>
-        <span class="learn-card-text">Why small, consistent contributions add up faster than you think.</span>
-        <span class="learn-card-meta">4 min read <span aria-hidden="true">›</span></span>
-      </a>
-      </div>
-    </section>
-    <section class="learn-section" id="strategy" aria-labelledby="h-strategy">
-      <h2 id="h-strategy">Strategy</h2>
-      <p class="learn-section-blurb">Simple, proven ways to put money to work.</p>
-      <div class="learn-grid">
-      <a class="learn-card has-thumb" href="/learn/index-funds-101/" data-slug="index-funds-101">
-        <img class="learn-card-thumb" src="/learn-banners/thumbs/index-funds-101.jpg" alt="" width="640" height="320" loading="lazy" />
-        <span class="learn-card-cat">Strategy<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
-        <span class="learn-card-title">Index Funds 101</span>
-        <span class="learn-card-text">One low-cost fund can own hundreds of companies at once.</span>
-        <span class="learn-card-meta">4 min read <span aria-hidden="true">›</span></span>
-      </a>
-      <a class="learn-card has-thumb" href="/learn/dollar-cost-averaging/" data-slug="dollar-cost-averaging">
-        <img class="learn-card-thumb" src="/learn-banners/thumbs/dollar-cost-averaging.jpg" alt="" width="640" height="320" loading="lazy" />
-        <span class="learn-card-cat">Strategy<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
-        <span class="learn-card-title">Dollar-Cost Averaging</span>
-        <span class="learn-card-text">Investing the same amount on a schedule smooths out price swings.</span>
-        <span class="learn-card-meta">5 min read <span aria-hidden="true">›</span></span>
-      </a>
-      </div>
-    </section>
-    <section class="learn-section" id="risk" aria-labelledby="h-risk">
-      <h2 id="h-risk">Risk &amp; Costs</h2>
-      <p class="learn-section-blurb">What can go wrong, and the costs that quietly add up.</p>
-      <div class="learn-grid">
-      <a class="learn-card has-thumb" href="/learn/risk-and-diversification/" data-slug="risk-and-diversification">
-        <img class="learn-card-thumb" src="/learn-banners/thumbs/risk-and-diversification.jpg" alt="" width="640" height="320" loading="lazy" />
-        <span class="learn-card-cat">Risk &amp; Costs<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
-        <span class="learn-card-title">Risk &amp; Diversification</span>
-        <span class="learn-card-text">Why spreading your money across investments matters.</span>
-        <span class="learn-card-meta">4 min read <span aria-hidden="true">›</span></span>
-      </a>
-      <a class="learn-card has-thumb" href="/learn/expense-ratios/" data-slug="expense-ratios">
-        <img class="learn-card-thumb" src="/learn-banners/thumbs/expense-ratios.jpg" alt="" width="640" height="320" loading="lazy" />
-        <span class="learn-card-cat">Risk &amp; Costs<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
-        <span class="learn-card-title">Watch the Expense Ratio: How Small Fees Add Up</span>
-        <span class="learn-card-text">A 1% annual fee can quietly cost tens of thousands over decades.</span>
-        <span class="learn-card-meta">4 min read <span aria-hidden="true">›</span></span>
-      </a>
-      </div>
-    </section>
-    <section class="learn-section" id="calculators" aria-labelledby="h-calculators">
-      <h2 id="h-calculators">Calculators</h2>
-      <p class="learn-section-blurb">Run your own numbers.</p>
-      <div class="learn-grid">
-      <a class="learn-card learn-card-calc" href="/learn/compound-interest-calculator/">
-        <span class="learn-card-cat">Calculator</span>
-        <span class="learn-card-title">Compound Interest Calculator</span>
-        <span class="learn-card-text">See how a starting amount plus monthly contributions can grow.</span>
-        <span class="learn-card-meta">Try it <span aria-hidden="true">›</span></span>
-      </a>
-      </div>
     </section>
     
       <aside class="learn-app-cta">

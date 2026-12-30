@@ -317,18 +317,19 @@ ${footer}`);
     url: `${SITE}${path}`,
     hasPart: published.map(l => ({ '@type': 'Article', headline: l.title, url: `${SITE}/learn/${l.slug}/` })),
   };
-  const sections = CATEGORIES.map(c => {
-    const items = published.filter(l => l.category === c.id);
-    if (!items.length) return '';
-    return `
-    <section class="learn-section" id="${c.id}" aria-labelledby="h-${c.id}">
-      <h2 id="h-${c.id}">${esc(c.title)}</h2>
-      <p class="learn-section-blurb">${esc(c.blurb)}</p>
-      <div class="learn-grid">
-      ${items.map(lessonCard).join('\n      ')}
-      </div>
-    </section>`;
-  }).join('');
+  const counts = Object.fromEntries(CATEGORIES.map(c => [c.id, published.filter(l => l.category === c.id).length]));
+  const libItem = (l, i) => `<li class="lib-item" data-cat="${l.category}" data-slug="${l.slug}" style="--i:${i};view-transition-name:lib-${l.slug}">
+        <a class="lib-card" href="/learn/${l.slug}/">
+          <span class="lib-media">${l.banner ? `<img src="${thumbOf(l)}" alt="" width="640" height="320" ${i < 3 ? '' : 'loading="lazy" '}/>` : ''}<span class="lib-step" aria-hidden="true">${l.step}</span></span>
+          <span class="lib-body">
+            <span class="lib-meta"><span class="lib-cat">${esc(catById[l.category].title)}</span><span class="lib-badge lib-badge-next">Up next</span><span class="lib-badge lib-badge-done">✓ Read</span></span>
+            <strong class="lib-title"><span class="visually-hidden">Lesson ${l.step}: </span>${esc(l.title)}</strong>
+            <span class="lib-text">${esc(l.short)}</span>
+            <span class="lib-foot">${l.content.minutes} min read <span class="lib-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>`;
+  const totalMin = published.reduce((n, l) => n + l.content.minutes, 0);
 
   writePage('index.html', `${head({ title: 'Learn to Invest: Free Investing Lessons | BudgetCore', description, path, jsonLd, image: '/learn-banners/learn-library.jpg' })}
   <main class="learn-wrap learn-main">
@@ -338,27 +339,34 @@ ${footer}`);
       <p class="lede">Short, plain-English guides to how investing works: no jargon, no hype. Each lesson has a 30-second summary, a worked example, common mistakes, and a checklist you can act on this week.</p>
     </section>
 
-    <section class="learn-path" id="start-here" aria-labelledby="h-path">
-      <div class="learn-path-head">
+    <section class="lib" id="start-here" aria-labelledby="h-lessons">
+      <div class="lib-head">
         <div>
-          <h2 id="h-path">Start here</h2>
-          <p class="learn-section-blurb">New to investing? Read these in order. Each builds on the last.</p>
+          <h2 id="h-lessons">All lessons</h2>
+          <p class="learn-section-blurb">${published.length} short lessons, about ${totalMin} minutes in total. New to investing? Read them in order; each builds on the last.</p>
         </div>
         <p class="learn-progress" id="learn-progress" hidden><span id="learn-progress-text"></span><span class="learn-progress-bar"><span id="learn-progress-fill"></span></span></p>
       </div>
-      <ol class="learn-path-list">
-      ${published.map(l => `<li data-slug="${l.slug}"><a href="/learn/${l.slug}/"><span class="learn-path-num">${l.step}</span>${l.banner ? `<img class="learn-path-thumb" src="${thumbOf(l)}" alt="" width="640" height="320" loading="lazy" />` : ''}<span class="learn-path-text"><strong>${esc(l.title)}</strong><span>${esc(l.short)}</span></span><span class="learn-path-meta">${l.content.minutes} min</span></a></li>`).join('\n      ')}
+      <div class="lib-filters" id="lib-filters" role="group" aria-label="Filter lessons by topic" hidden>
+        <button type="button" class="lib-chip" data-filter="all" aria-pressed="true">All <span>${published.length}</span></button>
+        ${CATEGORIES.filter(c => counts[c.id]).map(c => `<button type="button" class="lib-chip" data-filter="${c.id}" aria-pressed="false" title="${esc(c.blurb)}">${esc(c.title)} <span>${counts[c.id]}</span></button>`).join('\n        ')}
+      </div>
+      <p class="lib-filter-blurb" id="lib-filter-blurb" aria-live="polite"></p>
+      <ol class="lib-list" id="lib-list">
+      ${published.map(libItem).join('\n      ')}
       </ol>
     </section>
 
-    <h2 class="learn-browse-h">Browse by topic</h2>
-${sections}
-    <section class="learn-section" id="calculators" aria-labelledby="h-calculators">
-      <h2 id="h-calculators">Calculators</h2>
-      <p class="learn-section-blurb">Run your own numbers.</p>
-      <div class="learn-grid">
-      ${calculatorCard()}
-      </div>
+    <section class="lib-tools" id="calculators" aria-labelledby="h-calculators">
+      <h2 id="h-calculators">Run your own numbers</h2>
+      <a class="lib-tool" href="/learn/${CALCULATOR.slug}/">
+        <span class="lib-tool-icon" aria-hidden="true">%</span>
+        <span class="lib-body">
+          <strong class="lib-title">${esc(CALCULATOR.title)}</strong>
+          <span class="lib-text">${esc(CALCULATOR.short)}</span>
+        </span>
+        <span class="lib-arrow" aria-hidden="true">→</span>
+      </a>
     </section>
     ${appCta('Ready to start?', 'BudgetCore keeps your investments, savings goals, and spending in one place.')}
   </main>
