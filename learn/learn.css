@@ -259,3 +259,9 @@ ol.checklist li.is-done { color: var(--muted); }
   .learn-app-cta.has-art { flex-direction: column-reverse; align-items: stretch; }
   .learn-app-cta-art { width: 130px; align-self: center; }
 }
+
+/* Banner thumbnails on library cards and the Start here path */
+.learn-card.has-thumb { padding-top: 0; overflow: hidden; }
+.learn-card-thumb { display: block; width: calc(100% + 36px); max-width: none; margin: 0 -18px 8px; height: auto; aspect-ratio: 2 / 1; object-fit: cover; background: #f6ece2; }
+.learn-path-thumb { flex: none; width: 96px; height: 48px; object-fit: cover; border-radius: 8px; background: #f6ece2; }
+@media (max-width: 560px) { .learn-path-thumb { width: 72px; height: 36px; } .learn-path-meta { display: none; } }

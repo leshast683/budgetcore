@@ -126,8 +126,11 @@ const footer = `
 </html>
 `;
 
+const thumbOf = l => l.banner.replace('/learn-banners/', '/learn-banners/thumbs/');
+
 function lessonCard(l) {
-  return `<a class="learn-card" href="/learn/${l.slug}/" data-slug="${l.slug}">
+  return `<a class="learn-card${l.banner ? ' has-thumb' : ''}" href="/learn/${l.slug}/" data-slug="${l.slug}">${l.banner ? `
+        <img class="learn-card-thumb" src="${thumbOf(l)}" alt="" width="640" height="320" loading="lazy" />` : ''}
         <span class="learn-card-cat">${esc(catById[l.category].title)}<span class="learn-card-done" aria-hidden="true">✓ Read</span></span>
         <span class="learn-card-title">${esc(l.title)}</span>
         <span class="learn-card-text">${esc(l.short)}</span>
@@ -344,7 +347,7 @@ ${footer}`);
         <p class="learn-progress" id="learn-progress" hidden><span id="learn-progress-text"></span><span class="learn-progress-bar"><span id="learn-progress-fill"></span></span></p>
       </div>
       <ol class="learn-path-list">
-      ${published.map(l => `<li data-slug="${l.slug}"><a href="/learn/${l.slug}/"><span class="learn-path-num">${l.step}</span><span class="learn-path-text"><strong>${esc(l.title)}</strong><span>${esc(l.short)}</span></span><span class="learn-path-meta">${l.content.minutes} min</span></a></li>`).join('\n      ')}
+      ${published.map(l => `<li data-slug="${l.slug}"><a href="/learn/${l.slug}/"><span class="learn-path-num">${l.step}</span>${l.banner ? `<img class="learn-path-thumb" src="${thumbOf(l)}" alt="" width="640" height="320" loading="lazy" />` : ''}<span class="learn-path-text"><strong>${esc(l.title)}</strong><span>${esc(l.short)}</span></span><span class="learn-path-meta">${l.content.minutes} min</span></a></li>`).join('\n      ')}
       </ol>
     </section>
 
