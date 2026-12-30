@@ -267,11 +267,43 @@ html { scroll-behavior: smooth; }
 }
 .learn-article h2[id] { scroll-margin-top: 76px; }
 
-ul.mistakes { list-style: none; padding-left: 0 !important; }
-ul.mistakes li { position: relative; padding-left: 30px; margin: 12px 0; }
-ul.mistakes li::before {
-  content: "!"; position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%;
-  background: #fde8e6; color: #c2412f; font-size: 13px; font-weight: 800; display: grid; place-items: center;
+/* ---------- Common mistakes: 2x2 cards ---------- */
+ul.mistakes { list-style: none; padding: 0 !important; margin: 14px 0 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+ul.mistakes > li {
+  position: relative; overflow: hidden; margin: 0; padding: 16px 16px 18px; border-radius: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  background: linear-gradient(160deg, #fff5f3 0%, #fff 55%); border: 1px solid #f6dcd7;
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease, border-color .3s ease;
+}
+ul.mistakes > li::after { /* soft corner glow */
+  content: ""; position: absolute; width: 120px; height: 120px; right: -50px; top: -50px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 92, 70, .12), transparent 70%); pointer-events: none;
+}
+ul.mistakes > li:hover { transform: translateY(-3px); border-color: #efb9b0; box-shadow: 0 12px 28px rgba(160, 60, 40, .1); }
+.mk-top { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.mk-badge {
+  flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #ef7a63, #c2412f); box-shadow: 0 4px 10px rgba(194, 65, 47, .28);
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.mk-badge svg { width: 14px; height: 14px; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; fill: none; }
+ul.mistakes > li:hover .mk-badge { transform: rotate(-8deg) scale(1.08); }
+.mk-num { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #c2412f; }
+.mk-title { font-size: 16px; line-height: 1.35; color: var(--heading); }
+.mk-text { font-size: 15px; line-height: 1.6; color: var(--text); opacity: .85; }
+
+/* Scroll-in (lesson.js adds .will-animate, then .is-in). No JS = always visible. */
+ul.mistakes.will-animate > li { opacity: 0; transform: translateY(16px); }
+ul.mistakes.will-animate.is-in > li {
+  opacity: 1; transform: none;
+  transition: opacity .5s ease calc(var(--i, 0) * 90ms), transform .6s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 90ms), box-shadow .3s ease, border-color .3s ease;
+}
+ul.mistakes.will-animate.is-in > li:hover { transform: translateY(-3px); transition-delay: 0s; }
+
+@media (max-width: 600px) { ul.mistakes { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  ul.mistakes > li, .mk-badge { transition: none; }
+  ul.mistakes > li:hover, ul.mistakes > li:hover .mk-badge { transform: none; }
 }
 
 /* ---------- Action plan: a tickable stepper ---------- */

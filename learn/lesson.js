@@ -154,3 +154,13 @@ if (tldr && takeaways.length > 1 && !window.matchMedia('(prefers-reduced-motion:
   io.observe(tldr);
 }
 
+// Common mistakes: cards rise in as they scroll into view.
+const mistakes = document.querySelector('ul.mistakes');
+if (mistakes && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  mistakes.classList.add('will-animate');
+  const mio = new IntersectionObserver((entries) => {
+    if (entries.some(e => e.isIntersecting)) { mistakes.classList.add('is-in'); mio.disconnect(); }
+  }, { threshold: 0.15 });
+  mio.observe(mistakes);
+}
+

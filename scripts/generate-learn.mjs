@@ -35,6 +35,16 @@ function readContent(slug, icons = {}) {
     return `<div class="tldr-head"><span class="tldr-watch" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="tldr-watch-track" cx="18" cy="20" r="13"/><circle class="tldr-watch-sweep" cx="18" cy="20" r="13"/><path d="M15 3.5h6M18 3.5v3.5M18 20l4.5-5" /></svg></span><p class="tldr-label">In 30 seconds</p>${n ? `<span class="tldr-count">${n} key takeaways</span>` : ''}</div>`;
   });
 
+  // "Common mistakes": each item becomes a card (badge, headline, detail).
+  body = body.replace(/<ul class="mistakes">([\s\S]*?)<\/ul>/, (_, list) => {
+    let n = 0;
+    const items = list.replace(/<li>\s*<strong>([\s\S]*?)<\/strong>\s*([\s\S]*?)<\/li>/g, (__, head, rest) => {
+      n += 1;
+      return `<li style="--i:${n - 1}"><span class="mk-top"><span class="mk-badge" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></span><span class="mk-num">Mistake ${String(n).padStart(2, '0')}</span></span><strong class="mk-title">${head}</strong><span class="mk-text">${rest.trim()}</span></li>`;
+    });
+    return `<ul class="mistakes">${items}</ul>`;
+  });
+
   // Give every <h2> an id and collect them for the "On this page" list.
   const toc = [];
   body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
