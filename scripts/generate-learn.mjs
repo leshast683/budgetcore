@@ -292,7 +292,7 @@ ${footer}`);
       <p>It assumes your return is earned evenly and compounded monthly, contributions are added at the end of each month, and fees are taken out of the return each year. Real markets don't move in a straight line: some years are up a lot, some are down, so treat the result as an illustration rather than a promise.</p>
       <p>To understand why the curve bends upward over time, read <a href="/learn/how-compounding-works/">how compounding works</a>. To see why the fee box matters, read <a href="/learn/expense-ratios/">how small fees add up</a>.</p>
     </article>
-    ${appCta('Track the real thing', 'Add your investments in BudgetCore to watch your actual portfolio grow alongside your savings goals.')}
+    ${appCta('Track the real thing', 'Add your investments in BudgetCore to watch your actual portfolio grow alongside your savings goals.', '/learn-banners/track-the-real-thing.png')}
 ${related.length ? `
     <section class="learn-related" aria-labelledby="related-h">
       <h2 id="related-h">Related lessons</h2>
