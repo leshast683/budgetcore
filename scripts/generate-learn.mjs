@@ -144,11 +144,14 @@ function calculatorCard() {
       </a>`;
 }
 
-const appCta = (heading, text) => `
-      <aside class="learn-app-cta">
-        <h2>${esc(heading)}</h2>
-        <p>${esc(text)}</p>
-        <a class="learn-btn" href="${APP_LINK}">Track your investments in BudgetCore</a>
+const appCta = (heading, text, image) => `
+      <aside class="learn-app-cta${image ? ' has-art' : ''}">
+        <div class="learn-app-cta-text">
+          <h2>${esc(heading)}</h2>
+          <p>${esc(text)}</p>
+          <a class="learn-btn" href="${APP_LINK}">Track your investments in BudgetCore</a>
+        </div>${image ? `
+        <img class="learn-app-cta-art" src="${image}" alt="" width="440" height="330" loading="lazy" />` : ''}
       </aside>`;
 
 function writePage(relPath, html) {
@@ -210,7 +213,7 @@ ${l.calculator ? `
         <p class="learn-calc-promo-title">See how your money could grow with the <a href="/learn/${CALCULATOR.slug}/">compound interest calculator</a>.</p>
       </div>
     </aside>` : ''}
-    ${appCta('Put it into practice', 'BudgetCore tracks your investments, savings goals, and spending in one place, so you can see your progress as it compounds.')}
+    ${appCta('Put it into practice', 'BudgetCore tracks your investments, savings goals, and spending in one place, so you can see your progress as it compounds.', '/learn-banners/put-into-practice.png')}
 ${related.length ? `
     <section class="learn-related" aria-labelledby="related-h">
       <h2 id="related-h">Keep learning</h2>
