@@ -72,7 +72,7 @@ function readContent(slug, icons = {}) {
       n += 1;
       return `<details class="faq-item" style="--i:${n - 1}"><summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-text">${q.trim()}</span><span class="faq-toggle" aria-hidden="true"></span></summary><div class="faq-a">${a.trim()}</div></details>`;
     });
-    return `<div class="faq"><div class="faq-head"><span class="faq-count">${n} questions</span><button type="button" class="faq-all" hidden>Expand all</button></div>${items}</div>`;
+    return `<div class="faq">${items}</div>`;
   });
 
   // The "On this page" list goes right after the 30-second summary.
