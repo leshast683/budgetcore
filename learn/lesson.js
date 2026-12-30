@@ -80,3 +80,77 @@ if (slug) {
     io.observe(pager);
   }
 }
+
+// "In 30 seconds": play the takeaways like stories, ~10s each, with the
+// stopwatch tracking the full 30 seconds. Hover/focus pauses, tapping a
+// card jumps to it. Skipped for reduced motion (static cards remain).
+const tldr = document.querySelector('.tldr');
+const takeaways = tldr ? [...tldr.querySelectorAll('li')] : [];
+if (tldr && takeaways.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const TOTAL = 30000;
+  const per = TOTAL / takeaways.length;
+  const head = tldr.querySelector('.tldr-head');
+  const segs = document.createElement('div');
+  segs.className = 'tldr-segs';
+  segs.setAttribute('aria-hidden', 'true');
+  segs.innerHTML = takeaways.map(() => '<span class="tldr-seg"><span></span></span>').join('');
+  head.after(segs);
+  const fills = [...segs.querySelectorAll('.tldr-seg > span')];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'tldr-ctl-wrap';
+  wrap.innerHTML = '<span class="tldr-time" aria-hidden="true">0:30</span><button type="button" class="tldr-ctl"></button>';
+  head.append(wrap);
+  const timeEl = wrap.querySelector('.tldr-time');
+  const ctl = wrap.querySelector('.tldr-ctl');
+
+  let elapsed = 0, last = 0, playing = false, hovering = false, raf = 0;
+  tldr.classList.add('is-player');
+
+  const render = () => {
+    const active = Math.min(takeaways.length - 1, Math.floor(elapsed / per));
+    const done = elapsed >= TOTAL;
+    takeaways.forEach((li, i) => li.classList.toggle('is-active', !done && i === active));
+    fills.forEach((f, i) => { f.style.width = `${Math.max(0, Math.min(1, (elapsed - i * per) / per)) * 100}%`; });
+    tldr.style.setProperty('--p', String(Math.min(1, elapsed / TOTAL)));
+    tldr.classList.toggle('is-running', !done && elapsed > 0);
+    tldr.classList.toggle('is-done', done);
+    const left = Math.ceil(Math.max(0, TOTAL - elapsed) / 1000);
+    timeEl.textContent = done ? 'Done ✓' : `0:${String(left).padStart(2, '0')}`;
+    ctl.textContent = done ? '↻ Replay' : (playing ? '❚❚ Pause' : '▶ Play');
+    ctl.setAttribute('aria-label', done ? 'Replay takeaways' : (playing ? 'Pause takeaways' : 'Play takeaways'));
+  };
+
+  const tick = (now) => {
+    const dt = Math.min(100, now - last); // tab switches don't jump ahead
+    last = now;
+    if (playing && !hovering) elapsed = Math.min(TOTAL, elapsed + dt);
+    render();
+    if (elapsed >= TOTAL) { playing = false; render(); return; }
+    raf = requestAnimationFrame(tick);
+  };
+  const play = () => {
+    if (elapsed >= TOTAL) elapsed = 0;
+    playing = true; last = performance.now();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  };
+  const pause = () => { playing = false; render(); };
+
+  ctl.addEventListener('click', () => (playing && elapsed < TOTAL ? pause() : play()));
+  takeaways.forEach((li, i) => {
+    li.tabIndex = 0;
+    const jump = () => { elapsed = i * per + 1; render(); if (!playing) play(); };
+    li.addEventListener('click', (e) => { if (!e.target.closest('a')) jump(); });
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } });
+  });
+  tldr.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+  tldr.addEventListener('pointerleave', () => { hovering = false; });
+
+  render();
+  // Start once the panel is actually on screen.
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some(en => en.isIntersecting)) { io.disconnect(); setTimeout(play, 600); }
+  }, { threshold: 0.6 });
+  io.observe(tldr);
+}
+
