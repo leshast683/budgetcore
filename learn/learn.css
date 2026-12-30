@@ -254,8 +254,8 @@ ol.checklist li.is-done { color: var(--muted); }
 .learn-h-icon img { flex: none; width: 64px; height: 64px; }
 .learn-app-cta.has-art { display: flex; align-items: center; gap: 20px; }
 .learn-app-cta-text { flex: 1; min-width: 0; }
-.learn-app-cta-art { flex: none; width: 200px; height: auto; }
+.learn-app-cta-art { flex: none; width: 160px; height: auto; }
 @media (max-width: 560px) {
   .learn-app-cta.has-art { flex-direction: column-reverse; align-items: stretch; }
-  .learn-app-cta-art { width: 160px; align-self: center; }
+  .learn-app-cta-art { width: 130px; align-self: center; }
 }
