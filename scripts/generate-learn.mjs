@@ -362,11 +362,11 @@ ${footer}`);
       </li>`;
   const totalMin = published.reduce((n, l) => n + l.content.minutes, 0);
 
-  writePage('index.html', `${head({ title: 'Learn to Invest: Free Investing Lessons | BudgetCore', description, path, jsonLd, image: '/learn-banners/learn-library.jpg' })}
+  writePage('index.html', `${head({ title: 'Learn to Invest: Free Investing Lessons | BudgetCore', description, path, jsonLd, image: '/learn-banners/learn-library-v2.jpg' })}
   <main class="learn-wrap learn-main">
     <section class="learn-hero">
       <h1 class="visually-hidden">Learn to Invest: quick, simple lessons to build your confidence</h1>
-      <img class="learn-banner" src="/learn-banners/learn-library.jpg" alt="Learn to Invest: quick, simple lessons to build your confidence" width="1600" height="800" fetchpriority="high" />
+      <img class="learn-banner learn-banner-wide" src="/learn-banners/learn-library-v2.jpg" alt="Learn to Invest: quick, simple lessons to build your confidence" width="1800" height="600" fetchpriority="high" />
       <p class="lede">Short, plain-English guides to how investing works: no jargon, no hype. Each lesson has a 30-second summary, a worked example, common mistakes, and a checklist you can act on this week.</p>
     </section>
 
