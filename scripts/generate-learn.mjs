@@ -19,7 +19,7 @@ const catById = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
 // Illustrations shown beside specific section headings: on every lesson,
 // plus any a lesson adds with `icons` in lessons.mjs.
-const SHARED_ICONS = { 'common-mistakes': '/learn-banners/common-mistakes.png' };
+const SHARED_ICONS = { 'common-mistakes': '/learn-banners/common-mistakes-v2.png' };
 
 function readContent(slug, icons = {}) {
   const file = join(LEARN, 'content', `${slug}.html`);
