@@ -24,7 +24,7 @@ export const LESSONS = [
     title: 'How Compounding Works',
     short: 'Why small, consistent contributions add up faster than you think.',
     related: ['time-horizon', 'dollar-cost-averaging', 'expense-ratios'], calculator: true,
-    banner: '/learn-banners/how-compounding-works.jpg' },
+    banner: '/learn-banners/how-compounding-works-v2.jpg' },
   { slug: 'emergency-fund-first',     category: 'basics',   tip: 'Emergency Fund First',
     title: 'Build Your Emergency Fund First',
     short: 'Aim for 3–6 months of expenses in cash before investing.',
